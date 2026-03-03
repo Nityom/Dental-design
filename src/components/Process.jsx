@@ -26,7 +26,7 @@ const steps = [
 
 const Process = () => {
   return (
-    <section className="bg-gray-100 rounded-3xl px-12 py-12 mt-4">
+    <section className="bg-gray-100 rounded-3xl px-4 sm:px-8 md:px-12 py-8 sm:py-12 mt-4">
 
       {/* Tag — centered */}
       <div className="flex justify-center mb-4">
@@ -39,8 +39,8 @@ const Process = () => {
       </div>
 
       {/* Heading — centered */}
-      <h2 className="text-5xl font-normal text-gray-900 text-center leading-[1.15] mx-auto mb-12">
-        Creating healthy and confident<br />smiles through professional
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal text-gray-900 text-center leading-[1.15] mx-auto mb-8 sm:mb-12">
+        Creating healthy and confident<br className="hidden sm:inline" />smiles through professional
       </h2>
 
       {/* Process rows */}
@@ -48,10 +48,10 @@ const Process = () => {
         {steps.map((step, i) => (
           <div key={i}>
             {/* Row */}
-            <div className="grid grid-cols-[260px_1fr_1fr_56px] gap-8 items-center py-8">
+            <div className="flex flex-col sm:grid sm:grid-cols-[200px_1fr_1fr_56px] md:grid-cols-[260px_1fr_1fr_56px] gap-4 sm:gap-8 items-start sm:items-center py-6 sm:py-8">
 
               {/* Image */}
-              <div className="rounded-2xl overflow-hidden h-36 shrink-0">
+              <div className="rounded-2xl overflow-hidden h-40 sm:h-36 w-full shrink-0">
                 <img
                   src="/image.png"
                   alt={step.title}
@@ -60,7 +60,7 @@ const Process = () => {
               </div>
 
               {/* Title */}
-              <h3 className="text-3xl font-normal text-gray-900 leading-tight">
+              <h3 className="text-xl sm:text-2xl md:text-3xl font-normal text-gray-900 leading-tight">
                 {step.title}
               </h3>
 
@@ -70,7 +70,7 @@ const Process = () => {
               </p>
 
               {/* Arrow button */}
-              <div className="bg-neon-dark rounded-full w-14 h-14 flex items-center justify-center shrink-0 cursor-pointer hover:bg-neon-darker transition-all">
+              <div className="bg-neon-dark rounded-full w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center shrink-0 cursor-pointer hover:bg-neon-darker transition-all self-start sm:self-auto">
                 <ArrowRight className="w-5 h-5 text-white" />
               </div>
             </div>

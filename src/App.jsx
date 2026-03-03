@@ -19,7 +19,7 @@ function App() {
         </div>
       </div>
       {/* Page Content */}
-      <div className="container mx-auto px-4 pt-24 pb-6">
+      <div className="container mx-auto px-4 pt-16 sm:pt-20 lg:pt-24 pb-6">
         <Hero />
         <About />
         <Services />

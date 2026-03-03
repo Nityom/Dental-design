@@ -24,10 +24,10 @@ const services = [
 
 const Services = () => {
   return (
-    <section className="bg-[#C8EDF0] rounded-3xl px-10 py-12 mt-4">
+    <section className="bg-[#C8EDF0] rounded-3xl px-4 sm:px-8 md:px-10 py-8 sm:py-12 mt-4">
 
       {/* Top row: tag + heading (left) | button (right) */}
-      <div className="flex items-end justify-between mb-10">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8 sm:mb-10">
         <div className="max-w-xl">
           {/* Tag */}
           <div className="flex items-center gap-2 mb-4">
@@ -38,8 +38,8 @@ const Services = () => {
           </div>
 
           {/* Heading */}
-          <h2 className="text-5xl font-normal text-gray-900 leading-[1.15]">
-            Dedicated to creating healthy<br />smiles with professional care
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal text-gray-900 leading-[1.15]">
+            Dedicated to creating healthy<br className="hidden sm:inline" />smiles with professional care
           </h2>
         </div>
 
@@ -53,7 +53,7 @@ const Services = () => {
       </div>
 
       {/* Service cards */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {services.map((s) => (
           <div key={s.number} className="bg-white rounded-3xl p-6 flex flex-col gap-3">
             {/* Number */}

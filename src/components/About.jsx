@@ -3,7 +3,7 @@ import { Sparkles, BadgeCheck, Wind, LayoutGrid } from 'lucide-react';
 
 const About = () => {
   return (
-    <section className="bg-gray-100 rounded-3xl px-10 py-12 mt-4">
+    <section className="bg-gray-100 rounded-3xl px-4 sm:px-8 md:px-10 py-8 sm:py-12 mt-4">
 
       {/* Tag */}
       <div className="flex items-center gap-2 mb-4">
@@ -14,15 +14,15 @@ const About = () => {
       </div>
 
       {/* Heading */}
-      <h2 className="text-5xl font-normal text-gray-900 mb-10 leading-[1.15] max-w-2xl">
-        Dedicated to creating healthy smiles with<br />professional care
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal text-gray-900 mb-6 sm:mb-10 leading-[1.15] max-w-2xl">
+        Dedicated to creating healthy smiles with<br className="hidden sm:inline" />professional care
       </h2>
 
       {/* Body: image (1fr) + 2×2 cards (2fr) */}
-      <div className="grid grid-cols-[1fr_2fr] gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-4">
 
         {/* Image */}
-        <div className="rounded-3xl overflow-hidden min-h-80">
+        <div className="rounded-3xl overflow-hidden min-h-60 sm:min-h-80">
           <img
             src="/image.png"
             alt="Dentist providing care"
@@ -31,10 +31,10 @@ const About = () => {
         </div>
 
         {/* 2×2 card grid */}
-        <div className="grid grid-cols-2 grid-rows-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 grid-rows-[auto_auto] gap-4">
 
           {/* Card 1 – Provide Excellent Care (white, top-left) */}
-          <div className="bg-white rounded-3xl p-7 flex flex-col justify-between min-h-52">
+          <div className="bg-white rounded-3xl p-5 sm:p-7 flex flex-col justify-between min-h-44 sm:min-h-52">
             <div className="flex items-start justify-between">
               <h3 className="text-gray-900 text-lg font-semibold leading-snug max-w-40">
                 Provide Excellent Care
@@ -47,7 +47,7 @@ const About = () => {
           </div>
 
           {/* Card 2 – Certified Dentists (teal, top-right) */}
-          <div className="bg-neon-dark rounded-3xl p-7 flex flex-col justify-between min-h-52">
+          <div className="bg-neon-dark rounded-3xl p-5 sm:p-7 flex flex-col justify-between min-h-44 sm:min-h-52">
             <div className="flex items-start justify-between">
               <h3 className="text-white text-lg font-semibold leading-snug max-w-40">
                 Certified Dentists
@@ -60,7 +60,7 @@ const About = () => {
           </div>
 
           {/* Card 3 – Hygienic Facilities (teal, bottom-left) */}
-          <div className="bg-neon-dark rounded-3xl p-7 flex flex-col justify-between min-h-52">
+          <div className="bg-neon-dark rounded-3xl p-5 sm:p-7 flex flex-col justify-between min-h-44 sm:min-h-52">
             <div className="flex items-start justify-between">
               <h3 className="text-white text-lg font-semibold leading-snug max-w-40">
                 Hygienic Facilities
@@ -73,7 +73,7 @@ const About = () => {
           </div>
 
           {/* Card 4 – Centered Approach (white, bottom-right) */}
-          <div className="bg-white rounded-3xl p-7 flex flex-col justify-between min-h-52">
+          <div className="bg-white rounded-3xl p-5 sm:p-7 flex flex-col justify-between min-h-44 sm:min-h-52">
             <div className="flex items-start justify-between">
               <h3 className="text-gray-900 text-lg font-semibold leading-snug max-w-40">
                 Centered Approach

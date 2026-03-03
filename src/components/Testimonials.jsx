@@ -67,7 +67,7 @@ const Testimonials = () => {
   const visible = allTestimonials.slice(page * 3, page * 3 + 3);
 
   return (
-    <section className="bg-gray-100 rounded-3xl px-10 py-12 mt-4">
+    <section className="bg-gray-100 rounded-3xl px-4 sm:px-8 md:px-10 py-8 sm:py-12 mt-4">
 
       {/* Tag – centered */}
       <div className="flex justify-center mb-4">
@@ -80,12 +80,12 @@ const Testimonials = () => {
       </div>
 
       {/* Heading – centered */}
-      <h2 className="text-5xl font-normal text-gray-900 text-center leading-[1.15] mb-12">
-        Professional dental care<br />you can trust
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal text-gray-900 text-center leading-[1.15] mb-8 sm:mb-12">
+        Professional dental care<br className="hidden sm:inline" />you can trust
       </h2>
 
       {/* Cards */}
-      <div className="grid grid-cols-3 gap-4 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
         {visible.map((t, i) => (
           <div key={i} className="bg-white rounded-3xl p-7 flex flex-col justify-between gap-6 min-h-72">
             {/* Quote + text */}

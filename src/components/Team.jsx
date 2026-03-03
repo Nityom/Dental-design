@@ -23,7 +23,7 @@ const specialists = [
 
 const Team = () => {
   return (
-    <section className="bg-[#C8EDF0] rounded-3xl px-10 py-12 mt-4">
+    <section className="bg-[#C8EDF0] rounded-3xl px-4 sm:px-8 md:px-10 py-8 sm:py-12 mt-4">
 
       {/* Tag */}
       <div className="flex items-center gap-2 mb-4">
@@ -34,14 +34,14 @@ const Team = () => {
       </div>
 
       {/* Heading */}
-      <h2 className="text-5xl font-normal text-gray-900 mb-10 leading-[1.15] max-w-2xl">
-        Dedicated Team of Certified<br />Dentists Committed to Your Smile.
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal text-gray-900 mb-6 sm:mb-10 leading-[1.15] max-w-2xl">
+        Dedicated Team of Certified<br className="hidden sm:inline" />Dentists Committed to Your Smile.
       </h2>
 
       {/* Doctor cards */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
         {specialists.map((doc, i) => (
-          <div key={i} className={`relative rounded-3xl overflow-hidden h-80 ${doc.bg}`}>
+          <div key={i} className={`relative rounded-3xl overflow-hidden h-64 sm:h-80 ${doc.bg}`}>
             <img
               src="/image.png"
               alt={doc.name}

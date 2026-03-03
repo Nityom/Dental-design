@@ -10,7 +10,7 @@ const Hero = () => {
         <div className="flex flex-col gap-4">
 
           {/* Top content card */}
-          <div className="bg-[#C8EDF0] rounded-3xl px-10 py-10 flex flex-col justify-center">
+          <div className="bg-[#C8EDF0] rounded-3xl px-6 py-8 sm:px-10 sm:py-10 flex flex-col justify-center">
             <div className="flex items-center gap-2 mb-5">
               <svg className="w-4 h-4 text-neon-dark" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 2C12 2 8 4 8 8C8 10 9 11 9 13C9 15 7 16 7 18C7 20 9 22 12 22C15 22 17 20 17 18C17 16 15 15 15 13C15 11 16 10 16 8C16 4 12 2 12 2Z"/>
@@ -20,7 +20,7 @@ const Hero = () => {
               </span>
             </div>
 
-            <h1 className="text-7xl font-normal text-gray-900 mb-5 leading-[1.05]">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-gray-900 mb-5 leading-[1.05]">
               Modern<br />dental care
             </h1>
 
@@ -30,7 +30,7 @@ const Hero = () => {
               patient-focused service
             </p>
 
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6">
               <button className="bg-neon-dark text-white pl-6 pr-3 py-3 rounded-full font-semibold text-xs tracking-widest flex items-center gap-3 hover:bg-neon-darker transition-all">
                 BOOK APPOINTMENT
                 <div className="bg-white rounded-full p-1.5">
@@ -61,7 +61,7 @@ const Hero = () => {
           {/* Bottom two cards */}
           <div className="grid grid-cols-2 gap-4">
             {/* Card 1 - Comfortable Care */}
-            <div className="relative rounded-3xl overflow-hidden min-h-56">
+            <div className="relative rounded-3xl overflow-hidden min-h-40 sm:min-h-56">
               <img src="/image.png" alt="Comfortable Care" className="absolute inset-0 w-full h-full object-cover object-left-top" />
               <div className="absolute inset-0 bg-black/20"></div>
               <div className="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full p-2">
@@ -76,7 +76,7 @@ const Hero = () => {
             </div>
 
             {/* Card 2 - Dr. Adelia */}
-            <div className="relative rounded-3xl overflow-hidden min-h-56">
+            <div className="relative rounded-3xl overflow-hidden min-h-40 sm:min-h-56">
               <img src="/image.png" alt="Dr. Adelia" className="absolute inset-0 w-full h-full object-cover object-center" />
               <div className="absolute inset-0 bg-neon-dark/30"></div>
               <div className="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full p-2">
@@ -97,7 +97,7 @@ const Hero = () => {
           <img
             src="/image.png"
             alt="Expert Dentist"
-            className="w-full h-full object-cover object-top min-h-150"
+            className="w-full h-full object-cover object-top min-h-72 sm:min-h-96 lg:min-h-150"
           />
 
           <div className="absolute bottom-0 left-0 right-0 grid grid-cols-2 gap-3 p-4">
