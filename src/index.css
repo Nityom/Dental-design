@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --font-family-manrope: 'Manrope', sans-serif;
+  
+  --color-neon-light: #B8E9E9;
+  --color-neon: #6FD8D8;
+  --color-neon-dark: #1BBDC4;
+  --color-neon-darker: #0C9DA6;
+}
+
+body {
+  font-family: var(--font-family-manrope);
+}

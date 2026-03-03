@@ -1,0 +1,87 @@
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+
+const services = [
+  {
+    number: '01',
+    title: 'Teeth Whitening',
+    description: 'Brighten your smile with safe and effective whitening treatments.',
+    imgPosition: 'object-center',
+  },
+  {
+    number: '02',
+    title: 'Orthodontics',
+    description: 'Correct misaligned teeth with traditional braces.',
+    imgPosition: 'object-top',
+  },
+  {
+    number: '03',
+    title: 'Dental Implants',
+    description: 'Restore missing teeth with durable, natural looking.',
+    imgPosition: 'object-left',
+  },
+];
+
+const Services = () => {
+  return (
+    <section className="bg-[#C8EDF0] rounded-3xl px-10 py-12 mt-4">
+
+      {/* Top row: tag + heading (left) | button (right) */}
+      <div className="flex items-end justify-between mb-10">
+        <div className="max-w-xl">
+          {/* Tag */}
+          <div className="flex items-center gap-2 mb-4">
+            <svg className="w-4 h-4 text-neon-dark" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C12 2 8 4 8 8C8 10 9 11 9 13C9 15 7 16 7 18C7 20 9 22 12 22C15 22 17 20 17 18C17 16 15 15 15 13C15 11 16 10 16 8C16 4 12 2 12 2Z"/>
+            </svg>
+            <span className="text-neon-dark font-semibold text-xs tracking-[0.2em]">OUR SERVICES</span>
+          </div>
+
+          {/* Heading */}
+          <h2 className="text-5xl font-normal text-gray-900 leading-[1.15]">
+            Dedicated to creating healthy<br />smiles with professional care
+          </h2>
+        </div>
+
+        {/* Learn More button */}
+        <button className="bg-neon-dark text-white pl-6 pr-3 py-3 rounded-full font-semibold text-xs tracking-widest flex items-center gap-3 hover:bg-neon-darker transition-all shrink-0">
+          LEARN MORE
+          <div className="bg-white rounded-full p-1.5">
+            <ArrowRight className="w-4 h-4 text-neon-dark" />
+          </div>
+        </button>
+      </div>
+
+      {/* Service cards */}
+      <div className="grid grid-cols-3 gap-4">
+        {services.map((s) => (
+          <div key={s.number} className="bg-white rounded-3xl p-6 flex flex-col gap-3">
+            {/* Number */}
+            <span className="text-gray-400 text-sm font-medium">{s.number}</span>
+
+            {/* Title */}
+            <h3 className="text-gray-900 text-2xl font-semibold leading-snug">{s.title}</h3>
+
+            {/* Description */}
+            <p className="text-gray-500 text-sm leading-relaxed">{s.description}</p>
+
+            {/* Image with arrow overlay */}
+            <div className="relative rounded-2xl overflow-hidden mt-2 h-52">
+              <img
+                src="/image.png"
+                alt={s.title}
+                className={`w-full h-full object-cover ${s.imgPosition}`}
+              />
+              {/* Arrow button */}
+              <div className="absolute bottom-3 left-3 bg-white/30 backdrop-blur-sm rounded-full p-2.5">
+                <ArrowRight className="w-4 h-4 text-white" />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default Services;

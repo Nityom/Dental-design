@@ -1,0 +1,137 @@
+﻿import React from 'react';
+import { ArrowRight } from 'lucide-react';
+
+const Hero = () => {
+  return (
+    <div className="pt-6 pb-8">
+      <div className="grid lg:grid-cols-2 gap-4">
+
+        {/* LEFT COLUMN */}
+        <div className="flex flex-col gap-4">
+
+          {/* Top content card */}
+          <div className="bg-[#C8EDF0] rounded-3xl px-10 py-10 flex flex-col justify-center">
+            <div className="flex items-center gap-2 mb-5">
+              <svg className="w-4 h-4 text-neon-dark" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C12 2 8 4 8 8C8 10 9 11 9 13C9 15 7 16 7 18C7 20 9 22 12 22C15 22 17 20 17 18C17 16 15 15 15 13C15 11 16 10 16 8C16 4 12 2 12 2Z"/>
+              </svg>
+              <span className="text-neon-dark font-semibold text-xs tracking-[0.2em]">
+                SMILE WITH CONFIDENCE
+              </span>
+            </div>
+
+            <h1 className="text-7xl font-normal text-gray-900 mb-5 leading-[1.05]">
+              Modern<br />dental care
+            </h1>
+
+            <p className="text-gray-500 mb-8 text-sm leading-relaxed max-w-sm">
+              At Dentist Care, expert care meets advanced dental technology for a
+              healthy, confident smile with gentle treatment, modern facilities, and
+              patient-focused service
+            </p>
+
+            <div className="flex items-center gap-6">
+              <button className="bg-neon-dark text-white pl-6 pr-3 py-3 rounded-full font-semibold text-xs tracking-widest flex items-center gap-3 hover:bg-neon-darker transition-all">
+                BOOK APPOINTMENT
+                <div className="bg-white rounded-full p-1.5">
+                  <ArrowRight className="w-4 h-4 text-neon-dark" />
+                </div>
+              </button>
+
+              <div className="flex items-center gap-3">
+                <div className="flex -space-x-3">
+                  <img src="https://i.pravatar.cc/40?img=12" alt="team" className="w-10 h-10 rounded-full border-2 border-white object-cover" />
+                  <img src="https://i.pravatar.cc/40?img=25" alt="team" className="w-10 h-10 rounded-full border-2 border-white object-cover" />
+                  <img src="https://i.pravatar.cc/40?img=47" alt="team" className="w-10 h-10 rounded-full border-2 border-white object-cover" />
+                </div>
+                <div className="flex flex-col gap-0.5">
+                  <div className="flex text-yellow-400">
+                    {[...Array(4)].map((_, i) => (
+                      <svg key={i} className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                      </svg>
+                    ))}
+                  </div>
+                  <span className="text-[11px] text-gray-500 font-semibold tracking-widest">20+ TEAM LEADER</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom two cards */}
+          <div className="grid grid-cols-2 gap-4">
+            {/* Card 1 - Comfortable Care */}
+            <div className="relative rounded-3xl overflow-hidden min-h-56">
+              <img src="/image.png" alt="Comfortable Care" className="absolute inset-0 w-full h-full object-cover object-left-top" />
+              <div className="absolute inset-0 bg-black/20"></div>
+              <div className="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full p-2">
+                <ArrowRight className="w-4 h-4 text-white" />
+              </div>
+              <div className="absolute bottom-0 left-0 right-0 p-5 bg-linear-to-t from-black/50 to-transparent rounded-b-3xl">
+                <h3 className="text-white text-xs font-bold mb-1.5 tracking-widest">COMFORTABLE CARE</h3>
+                <p className="text-white/80 text-xs leading-relaxed">
+                  Relax in a patient-friendly environment designed for your comfort.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 2 - Dr. Adelia */}
+            <div className="relative rounded-3xl overflow-hidden min-h-56">
+              <img src="/image.png" alt="Dr. Adelia" className="absolute inset-0 w-full h-full object-cover object-center" />
+              <div className="absolute inset-0 bg-neon-dark/30"></div>
+              <div className="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full p-2">
+                <ArrowRight className="w-4 h-4 text-white" />
+              </div>
+              <div className="absolute bottom-0 left-0 right-0 p-5">
+                <h3 className="text-white text-xs font-bold mb-1.5 tracking-widest">DR.ADELIA PENGESTU</h3>
+                <p className="text-white/80 text-xs leading-relaxed">
+                  Relax in a patient-friendly environment designed for your comfort.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* RIGHT COLUMN - full-height image + overlaid cards */}
+        <div className="relative rounded-3xl overflow-hidden">
+          <img
+            src="/image.png"
+            alt="Expert Dentist"
+            className="w-full h-full object-cover object-top min-h-150"
+          />
+
+          <div className="absolute bottom-0 left-0 right-0 grid grid-cols-2 gap-3 p-4">
+            {/* Card 3 - Expert Dentists */}
+            <div className="bg-white/20 backdrop-blur-md rounded-2xl p-6 border border-white/30 min-h-36 flex flex-col justify-between">
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="text-white text-xs font-bold tracking-widest">EXPERT DENTISTS</h3>
+                <div className="bg-neon-dark/80 rounded-full p-1.5">
+                  <ArrowRight className="w-3.5 h-3.5 text-white" />
+                </div>
+              </div>
+              <p className="text-white/80 text-xs leading-relaxed">
+                Certified and trusted dental professionals with years of experience.
+              </p>
+            </div>
+
+            {/* Card 4 - Modern Technology */}
+            <div className="bg-white/20 backdrop-blur-md rounded-2xl p-6 border border-white/30 min-h-36 flex flex-col justify-between">
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="text-white text-xs font-bold tracking-widest">MODERN TECHNOLOGY</h3>
+                <div className="bg-neon-dark/80 rounded-full p-1.5">
+                  <ArrowRight className="w-3.5 h-3.5 text-white" />
+                </div>
+              </div>
+              <p className="text-white/80 text-xs leading-relaxed">
+                Equipped with the latest dental tools and innovative treatments.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
+};
+
+export default Hero;
