@@ -41,7 +41,7 @@ const Team = () => {
       {/* Doctor cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
         {specialists.map((doc, i) => (
-          <div key={i} className={`relative rounded-3xl overflow-hidden h-64 sm:h-80 ${doc.bg}`}>
+          <div key={i} className={`relative rounded-3xl overflow-hidden h-96 sm:h-[420px] md:h-[480px] ${doc.bg}`}>
             <img
               src="/image.png"
               alt={doc.name}
