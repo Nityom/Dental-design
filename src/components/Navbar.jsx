@@ -19,12 +19,10 @@ const Navbar = () => {
 
         {/* Logo */}
         <div className="flex items-center gap-2.5">
-          <svg viewBox="0 0 32 32" fill="none" className="w-8 h-8 shrink-0" xmlns="http://www.w3.org/2000/svg">
-            <path d="M16 4C12 4 8 7 8 11C8 13 8.5 14.5 9 16C9.5 17.5 10 19 10 21C10 23 11 26 13 26C14.5 26 15 24.5 15.5 23C15.7 22.3 16 21 16 21C16 21 16.3 22.3 16.5 23C17 24.5 17.5 26 19 26C21 26 22 23 22 21C22 19 22.5 17.5 23 16C23.5 14.5 24 13 24 11C24 7 20 4 16 4Z" fill="white" />
-          </svg>
+          <img src="/ekdant_logo-white.png" alt="Ekdant Dental Clinic Logo" className="w-14 h-14 shrink-0 object-contain" />
           <div className="flex flex-col">
-            <span className="text-white font-bold text-base leading-tight">Dentist Care</span>
-            <span className="text-white text-[10px] opacity-80 leading-tight">A Digital Teeth Care</span>
+            <span className="text-white font-bold text-lg sm:text-xl leading-tight">Ekdant Dental Clinic</span>
+
           </div>
         </div>
 
@@ -39,7 +37,7 @@ const Navbar = () => {
 
         {/* Desktop CTA */}
         <button className="hidden lg:flex bg-white text-[#1BBDC4] pl-6 pr-3 py-2.5 rounded-full font-semibold text-sm items-center gap-3 hover:bg-opacity-90 transition-all tracking-wide">
-          GET CONNECTIONS
+          Book Appointment
           <div className="bg-[#1BBDC4] rounded-full p-1.5 flex items-center justify-center">
             <ArrowRight className="w-4 h-4 text-white" />
           </div>

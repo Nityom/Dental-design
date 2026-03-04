@@ -13,13 +13,8 @@ function Spinner() {
   return (
     <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white">
       {/* Tooth logo */}
-      <div className="mb-6 animate-bounce">
-        <svg viewBox="0 0 32 32" fill="none" className="w-12 h-12" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M16 4C12 4 8 7 8 11C8 13 8.5 14.5 9 16C9.5 17.5 10 19 10 21C10 23 11 26 13 26C14.5 26 15 24.5 15.5 23C15.7 22.3 16 21 16 21C16 21 16.3 22.3 16.5 23C17 24.5 17.5 26 19 26C21 26 22 23 22 21C22 19 22.5 17.5 23 16C23.5 14.5 24 13 24 11C24 7 20 4 16 4Z"
-            fill="#1BBDC4"
-          />
-        </svg>
+      <div className="mb-6 animate-bounce bg-[#1BBDC4] p-4 rounded-full flex items-center justify-center w-32 h-32">
+        <img src="/ekdant_logo-white.png" alt="Loading Logo" className="w-24 h-24 object-contain" />
       </div>
       {/* Spinner ring */}
       <div className="w-10 h-10 rounded-full border-4 border-[#C8EDF0] border-t-[#1BBDC4] animate-spin mb-5" />
