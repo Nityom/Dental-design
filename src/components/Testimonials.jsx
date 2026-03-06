@@ -1,46 +1,47 @@
 import React, { useState } from 'react';
+import ImgSkeleton from './ImgSkeleton';
 
 const allTestimonials = [
   {
     text: "I used to be terrified of dentists, but their painless root canal treatment changed my mind. I didn't feel a thing. Highly recommended for nervous patients!",
-    name: 'Emily Carter',
+    name: 'Priya Sharma',
     role: 'PATIENT',
-    stars: 4,
+    stars: 5,
     img: 'https://i.pravatar.cc/48?img=47',
   },
   {
-    text: "I came here for teeth whitening and a smile makeover. The results are amazing! I finally have the confidence to smile in photos again. Thank you!",
-    name: 'Michael Alex',
+    text: "I came here for teeth whitening and the results are amazing! I finally have the confidence to smile in photos again. Dr. Lalit and his team are wonderful.",
+    name: 'Niyom Tikhe',
     role: 'PATIENT',
     stars: 4,
-    img: 'https://i.pravatar.cc/48?img=12',
+    img: 'https://avatars.githubusercontent.com/u/112824495?v=4',
   },
   {
-    text: "I came here for teeth whitening and a smile makeover. The results are amazing! I finally have the confidence to smile in photos again. Thank you!",
-    name: 'Modhu Chandra',
-    role: 'PATIENT',
-    stars: 4,
-    img: 'https://i.pravatar.cc/48?img=25',
-  },
-  {
-    text: "The staff were so kind and professional. My kids actually look forward to their dental appointments now. Truly exceptional care for the whole family.",
-    name: 'Sarah Johnson',
+    text: "Excellent service and very professional staff. My scaling and cleaning was done so gently. The clinic is hygienic and modern. Truly the best dental clinic in Jhusi.",
+    name: 'Nimish Mishra',
     role: 'PATIENT',
     stars: 5,
-    img: 'https://i.pravatar.cc/48?img=32',
+    img: 'https://avatars.githubusercontent.com/u/69715712?v=4',
   },
   {
-    text: "State-of-the-art technology and a warm, welcoming team. I had my implants done here and the results exceeded my expectations.",
-    name: 'David Park',
+    text: "My children enjoy their dental visits here. The doctor is very patient and explains everything clearly. Our whole family now visits Ekdant Dental Clinic.",
+    name: 'Anita Gupta',
+    role: 'PATIENT',
+    stars: 5,
+    img: 'https://avatars.githubusercontent.com/u/139585327?v=4',
+  },
+  {
+    text: "Got my fixed tooth (bridge) done here. The fitting is perfect and it looks completely natural. Very affordable compared to other clinics. Highly satisfied!",
+    name: 'Vikram Singh',
     role: 'PATIENT',
     stars: 5,
     img: 'https://i.pravatar.cc/48?img=55',
   },
   {
-    text: "Absolutely fantastic experience from start to finish. The dentist explained every step clearly and made sure I was comfortable throughout.",
-    name: 'Laura Wilson',
+    text: "Dr. Lalit sir is very experienced and knowledgeable. He diagnosed my issue correctly and the treatment was smooth. I am very happy with the results.",
+    name: 'Anshika Tiwari',
     role: 'PATIENT',
-    stars: 5,
+    stars: 4,
     img: 'https://i.pravatar.cc/48?img=44',
   },
 ];
@@ -72,9 +73,7 @@ const Testimonials = () => {
       {/* Tag – centered */}
       <div className="flex justify-center mb-4">
         <div className="flex items-center gap-2">
-          <svg className="w-4 h-4 text-neon-dark" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 2C12 2 8 4 8 8C8 10 9 11 9 13C9 15 7 16 7 18C7 20 9 22 12 22C15 22 17 20 17 18C17 16 15 15 15 13C15 11 16 10 16 8C16 4 12 2 12 2Z"/>
-          </svg>
+         <img src="/ekdant_logo-black.png" alt="Ekdant Logo" className="w-8 h-8 object-contain" />
           <span className="text-neon-dark font-semibold text-xs tracking-[0.2em]">BETTER SMILES FOR A HEALTHIER LIFE</span>
         </div>
       </div>
@@ -99,7 +98,9 @@ const Testimonials = () => {
             {/* Avatar + name + stars */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <img src={t.img} alt={t.name} className="w-12 h-12 rounded-full object-cover" />
+                <span className="relative inline-block w-12 h-12 rounded-full overflow-hidden shrink-0">
+                  <ImgSkeleton src={t.img} alt={t.name} className="absolute inset-0 w-full h-full object-cover" />
+                </span>
                 <div>
                   <p className="text-gray-900 text-sm font-semibold">{t.name}</p>
                   <span className="bg-neon-dark text-white text-[10px] font-bold tracking-widest px-2.5 py-0.5 rounded-full">

@@ -1,14 +1,16 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { ArrowUp } from 'lucide-react'
 import Navbar from './components/Navbar'
-import HomePage from './pages/HomePage'
-import AboutUsPage from './pages/AboutUsPage'
-import ServicesPage from './pages/ServicesPage'
-import ContactUsPage from './pages/ContactUsPage'
-import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
-import TermsPage from './pages/TermsPage'
 import './App.css'
+
+const HomePage = lazy(() => import('./pages/HomePage'))
+const AboutUsPage = lazy(() => import('./pages/AboutUsPage'))
+const ServicesPage = lazy(() => import('./pages/ServicesPage'))
+const ContactUsPage = lazy(() => import('./pages/ContactUsPage'))
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'))
+const TermsPage = lazy(() => import('./pages/TermsPage'))
+const TreatmentsPage = lazy(() => import('./pages/TreatmentsPage'))
 
 function Spinner() {
   return (
@@ -73,7 +75,8 @@ function App() {
       {loading && <Spinner />}
       <ScrollToTop />
       <div className={`min-h-screen bg-white transition-opacity duration-500 ${loading ? 'opacity-0' : 'opacity-100'}`}>
-        <Routes>
+        <Suspense fallback={<Spinner />}>
+          <Routes>
           {/* Home page – has its own Navbar inside a fixed wrapper */}
           <Route
             path="/"
@@ -93,9 +96,11 @@ function App() {
           <Route path="/about" element={<AboutUsPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/contact" element={<ContactUsPage />} />
+          <Route path="/gallery" element={<TreatmentsPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms" element={<TermsPage />} />
-        </Routes>
+          </Routes>
+        </Suspense>
       </div>
     </BrowserRouter>
   )

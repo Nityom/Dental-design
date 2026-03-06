@@ -7,9 +7,7 @@ const About = () => {
 
       {/* Tag */}
       <div className="flex items-center gap-2 mb-4">
-        <svg className="w-4 h-4 text-neon-dark" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 2C12 2 8 4 8 8C8 10 9 11 9 13C9 15 7 16 7 18C7 20 9 22 12 22C15 22 17 20 17 18C17 16 15 15 15 13C15 11 16 10 16 8C16 4 12 2 12 2Z"/>
-        </svg>
+     <img src="/ekdant_logo-black.png" alt="Ekdant Logo" className="w-8 h-8 object-contain" />
         <span className="text-neon-dark font-semibold text-xs tracking-[0.2em]">ABOUT US</span>
       </div>
 
@@ -24,7 +22,7 @@ const About = () => {
         {/* Image */}
         <div className="rounded-3xl overflow-hidden min-h-60 sm:min-h-80">
           <img
-            src="/image.png"
+            src="/patients/patient.png"
             alt="Dentist providing care"
             className="w-full h-full object-cover object-center"
           />

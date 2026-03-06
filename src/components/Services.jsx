@@ -1,23 +1,28 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import ImgSkeleton from './ImgSkeleton';
 
 const services = [
   {
     number: '01',
     title: 'Teeth Whitening',
     description: 'Brighten your smile with safe and effective whitening treatments.',
+    img: '/teeth-clean.webp',
     imgPosition: 'object-center',
   },
   {
     number: '02',
     title: 'Orthodontics',
     description: 'Correct misaligned teeth with traditional braces.',
+    img: '/ortho.jpeg',
     imgPosition: 'object-top',
   },
   {
     number: '03',
     title: 'Dental Implants',
     description: 'Restore missing teeth with durable, natural looking.',
+    img: '/implant.png',
     imgPosition: 'object-left',
   },
 ];
@@ -31,9 +36,7 @@ const Services = () => {
         <div className="max-w-xl">
           {/* Tag */}
           <div className="flex items-center gap-2 mb-4">
-            <svg className="w-4 h-4 text-neon-dark" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2C12 2 8 4 8 8C8 10 9 11 9 13C9 15 7 16 7 18C7 20 9 22 12 22C15 22 17 20 17 18C17 16 15 15 15 13C15 11 16 10 16 8C16 4 12 2 12 2Z"/>
-            </svg>
+           <img src="/ekdant_logo-black.png" alt="Ekdant Logo" className="w-8 h-8 object-contain" />
             <span className="text-neon-dark font-semibold text-xs tracking-[0.2em]">OUR SERVICES</span>
           </div>
 
@@ -44,12 +47,12 @@ const Services = () => {
         </div>
 
         {/* Learn More button */}
-        <button className="bg-neon-dark text-white pl-6 pr-3 py-3 rounded-full font-semibold text-xs tracking-widest flex items-center gap-3 hover:bg-neon-darker transition-all shrink-0">
+        <Link to="/services" className="bg-neon-dark text-white pl-6 pr-3 py-3 rounded-full font-semibold text-xs tracking-widest flex items-center gap-3 hover:bg-neon-darker transition-all shrink-0">
           LEARN MORE
           <div className="bg-white rounded-full p-1.5">
             <ArrowRight className="w-4 h-4 text-neon-dark" />
           </div>
-        </button>
+        </Link>
       </div>
 
       {/* Service cards */}
@@ -67,8 +70,8 @@ const Services = () => {
 
             {/* Image with arrow overlay */}
             <div className="relative rounded-2xl overflow-hidden mt-2 h-52">
-              <img
-                src="/image.png"
+              <ImgSkeleton
+                src={s.img}
                 alt={s.title}
                 className={`w-full h-full object-cover ${s.imgPosition}`}
               />

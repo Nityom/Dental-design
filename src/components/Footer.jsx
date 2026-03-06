@@ -68,7 +68,7 @@ export default function Footer() {
           </div>
 
           {/* Services */}
-          <div>
+          <div className="hidden sm:block">
             <h4 className="text-white font-semibold text-sm mb-3">Services</h4>
             <ul className="space-y-1.5">
               {services.map((item) => (

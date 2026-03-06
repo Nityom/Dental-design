@@ -3,16 +3,84 @@ import { MapPin, Phone, Mail, Clock, Instagram, ArrowRight, CheckCircle } from '
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
-const ContactUsPage = () => {
-  const [form, setForm] = useState({ name: '', phone: '', email: '', message: '' });
-  const [sent, setSent] = useState(false);
+/* ── Time slots: 10:30 AM – 8:00 PM in 30-min steps ── */
+const generateTimeSlots = () => {
+  const slots = [];
+  const start = { h: 10, m: 30 };
+  const end = { h: 20, m: 0 };
+  let { h, m } = start;
+  while (h < end.h || (h === end.h && m <= end.m)) {
+    const period = h < 12 ? 'AM' : 'PM';
+    const displayH = h > 12 ? h - 12 : h === 0 ? 12 : h;
+    slots.push(`${displayH}:${m === 0 ? '00' : m} ${period}`);
+    m += 30;
+    if (m >= 60) { m = 0; h += 1; }
+  }
+  return slots;
+};
+const TIME_SLOTS = generateTimeSlots();
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+const DENTAL_PROBLEMS = [
+  'General Checkup / Registration',
+  'Teeth Cleaning / Scaling',
+  'Teeth Whitening / Bleaching',
+  'Cavity Filling (Composite / GIC)',
+  'Root Canal Treatment (RCT)',
+  'Crown (PFM / Zirconia / Metal)',
+  'Tooth Extraction',
+  'Surgical Extraction',
+  'Dental Implant',
+  'Dentures (RPD / CD / Flexible)',
+  'Gutkha & Tobacco Stain Removal',
+  'Teeth Sensitivity',
+  'Gum Problems / Bleeding Gums',
+  'Broken / Chipped Tooth',
+  'Others',
+];
+
+const WHATSAPP_NUMBER = '919415252552';
+
+const ContactUsPage = () => {
+  const [form, setForm] = useState({ name: '', phone: '', date: '', time: '', problem: '' });
+  const [sent, setSent] = useState(false);
+  const [errors, setErrors] = useState({});
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+    setErrors({ ...errors, [e.target.name]: '' });
+  };
+
+  const validate = () => {
+    const e = {};
+    if (!form.name.trim()) e.name = 'Please enter your full name.';
+    if (!form.phone.trim() || !/^[6-9]\d{9}$/.test(form.phone.replace(/\s/g, '')))
+      e.phone = 'Enter a valid 10-digit Indian mobile number.';
+    if (!form.date) e.date = 'Please select an appointment date.';
+    if (!form.time) e.time = 'Please select an appointment time.';
+    if (!form.problem) e.problem = 'Please select your dental concern.';
+    return e;
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const errs = validate();
+    if (Object.keys(errs).length) { setErrors(errs); return; }
+
+    const msg =
+      `Hello Ekdant Dental Clinic! \nI would like to book an appointment.\n\n` +
+      `*Name:* ${form.name}\n` +
+      `*Phone:* ${form.phone}\n` +
+      `*Date:* ${form.date}\n` +
+      `*Time:* ${form.time}\n` +
+      `*Dental Problem:* ${form.problem}`;
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
     setSent(true);
   };
+
+  const inputCls = (field) =>
+    `w-full border rounded-xl px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-neon-dark transition bg-white ${errors[field] ? 'border-red-400' : 'border-gray-200'}`;
 
   return (
     <div className="min-h-screen bg-white">
@@ -28,9 +96,7 @@ const ContactUsPage = () => {
         {/* Header */}
         <section className="bg-[#C8EDF0] rounded-3xl px-5 sm:px-10 py-10 mt-4 mb-4">
           <div className="flex items-center gap-2 mb-4">
-            <svg className="w-4 h-4 text-neon-dark" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2C12 2 8 4 8 8C8 10 9 11 9 13C9 15 7 16 7 18C7 20 9 22 12 22C15 22 17 20 17 18C17 16 15 15 15 13C15 11 16 10 16 8C16 4 12 2 12 2Z" />
-            </svg>
+               <img src="/ekdant_logo-black.png" alt="Ekdant Logo" className="w-8 h-8 object-contain" />
             <span className="text-neon-dark font-semibold text-xs tracking-[0.2em]">CONTACT US</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 leading-tight max-w-xl">
@@ -144,81 +210,133 @@ const ContactUsPage = () => {
           </div>
 
           {/* Appointment Form */}
-          <div className="bg-white border border-gray-200 rounded-3xl px-5 sm:px-8 py-8">
+          <div className="bg-white border border-gray-100 rounded-3xl shadow-sm overflow-hidden">
             {sent ? (
-              <div className="flex flex-col items-center justify-center h-full gap-4 py-10 text-center">
-                <CheckCircle className="w-14 h-14 text-neon-dark" />
-                <h3 className="text-xl font-bold text-gray-900">Thank You!</h3>
-                <p className="text-gray-600 text-sm max-w-xs">
-                  Your message has been received. We will contact you shortly to confirm your appointment.
-                </p>
+              <div className="flex flex-col items-center justify-center gap-5 py-16 px-8 text-center">
+                <div className="w-20 h-20 rounded-full bg-[#C8EDF0] flex items-center justify-center">
+                  <CheckCircle className="w-10 h-10 text-neon-dark" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Booking Sent!</h3>
+                  <p className="text-gray-500 text-sm max-w-xs leading-relaxed">
+                    Your appointment request has been sent via WhatsApp. We will confirm your slot shortly.
+                  </p>
+                </div>
                 <button
                   onClick={() => setSent(false)}
-                  className="mt-2 bg-neon-dark text-white px-6 py-2.5 rounded-full text-xs font-semibold tracking-widest hover:bg-neon-darker transition-all"
+                  className="bg-neon-dark text-white px-8 py-3 rounded-full text-xs font-semibold tracking-widest hover:bg-neon-darker transition-all"
                 >
-                  SEND ANOTHER
+                  BOOK ANOTHER
                 </button>
               </div>
             ) : (
               <>
-                <h2 className="text-xl font-bold text-gray-900 mb-1">Book an Appointment</h2>
-                <p className="text-gray-500 text-sm mb-6">Fill in your details and we'll get back to you.</p>
-                <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                  <div>
-                    <label className="text-xs font-semibold text-gray-500 tracking-wide mb-1 block">FULL NAME</label>
+                {/* Form header strip */}
+                <div className="bg-[#C8EDF0] px-6 sm:px-8 py-6">
+                  <h2 className="text-xl font-bold text-gray-900">Book an Appointment</h2>
+                  <p className="text-gray-600 text-sm mt-1">Fill in the details below and we'll confirm via WhatsApp.</p>
+                </div>
+
+                <form onSubmit={handleSubmit} className="px-6 sm:px-8 py-7 flex flex-col gap-5" noValidate>
+
+                  {/* Full Name */}
+                  <div className="flex flex-col gap-1">
+                    <label className="text-xs font-bold text-gray-700 tracking-widest">
+                      FULL NAME <span className="text-neon-dark">*</span>
+                    </label>
                     <input
                       type="text"
                       name="name"
-                      required
                       value={form.name}
                       onChange={handleChange}
-                      placeholder="e.g. Rahul Kumar"
-                      className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-neon-dark transition"
+                      placeholder="Enter your name"
+                      className={inputCls('name')}
                     />
+                    {errors.name && <p className="text-red-500 text-xs">{errors.name}</p>}
                   </div>
-                  <div>
-                    <label className="text-xs font-semibold text-gray-500 tracking-wide mb-1 block">PHONE NUMBER</label>
+
+                  {/* Phone Number */}
+                  <div className="flex flex-col gap-1">
+                    <label className="text-xs font-bold text-gray-700 tracking-widest">
+                      PHONE NUMBER <span className="text-neon-dark">*</span>
+                    </label>
                     <input
                       type="tel"
                       name="phone"
-                      required
                       value={form.phone}
                       onChange={handleChange}
-                      placeholder="e.g. 98765 43210"
-                      className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-neon-dark transition"
+                      placeholder="Enter your phone number"
+                      className={inputCls('phone')}
+                      maxLength={10}
                     />
+                    {errors.phone && <p className="text-red-500 text-xs">{errors.phone}</p>}
                   </div>
-                  <div>
-                    <label className="text-xs font-semibold text-gray-500 tracking-wide mb-1 block">EMAIL (OPTIONAL)</label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={form.email}
+
+                  {/* Date + Time side by side */}
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="flex flex-col gap-1">
+                      <label className="text-xs font-bold text-gray-700 tracking-widest">
+                        DATE <span className="text-neon-dark">*</span>
+                      </label>
+                      <input
+                        type="date"
+                        name="date"
+                        value={form.date}
+                        onChange={handleChange}
+                        min={new Date().toISOString().split('T')[0]}
+                        className={inputCls('date')}
+                      />
+                      {errors.date && <p className="text-red-500 text-xs">{errors.date}</p>}
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <label className="text-xs font-bold text-gray-700 tracking-widest">
+                        TIME <span className="text-neon-dark">*</span>
+                      </label>
+                      <select
+                        name="time"
+                        value={form.time}
+                        onChange={handleChange}
+                        className={inputCls('time')}
+                      >
+                        <option value="">Select Time</option>
+                        {TIME_SLOTS.map((t) => (
+                          <option key={t} value={t}>{t}</option>
+                        ))}
+                      </select>
+                      {errors.time && <p className="text-red-500 text-xs">{errors.time}</p>}
+                    </div>
+                  </div>
+
+                  {/* Dental Problem */}
+                  <div className="flex flex-col gap-1">
+                    <label className="text-xs font-bold text-gray-700 tracking-widest">
+                      DENTAL PROBLEM <span className="text-neon-dark">*</span>
+                    </label>
+                    <select
+                      name="problem"
+                      value={form.problem}
                       onChange={handleChange}
-                      placeholder="yourname@email.com"
-                      className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-neon-dark transition"
-                    />
+                      className={inputCls('problem')}
+                    >
+                      <option value="">Select your concern</option>
+                      {DENTAL_PROBLEMS.map((p) => (
+                        <option key={p} value={p}>{p}</option>
+                      ))}
+                    </select>
+                    {errors.problem && <p className="text-red-500 text-xs">{errors.problem}</p>}
                   </div>
-                  <div>
-                    <label className="text-xs font-semibold text-gray-500 tracking-wide mb-1 block">MESSAGE / TREATMENT NEEDED</label>
-                    <textarea
-                      name="message"
-                      rows={4}
-                      value={form.message}
-                      onChange={handleChange}
-                      placeholder="Describe your dental concern or preferred appointment time..."
-                      className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-neon-dark transition resize-none"
-                    />
-                  </div>
+
                   <button
                     type="submit"
-                    className="bg-neon-dark text-white pl-6 pr-3 py-3 rounded-full font-semibold text-xs tracking-widest flex items-center justify-center gap-3 hover:bg-neon-darker transition-all"
+                    className="w-full bg-neon-dark text-white py-3.5 rounded-xl font-bold text-sm tracking-widest hover:bg-neon-darker transition-all mt-1 flex items-center justify-center gap-3"
                   >
-                    SEND MESSAGE
-                    <div className="bg-white rounded-full p-1.5">
-                      <ArrowRight className="w-4 h-4 text-neon-dark" />
-                    </div>
+                    BOOK NOW
+                    <ArrowRight className="w-4 h-4" />
                   </button>
+
+                  <p className="text-center text-gray-400 text-xs">
+                    We will send a confirmation on WhatsApp
+                  </p>
                 </form>
               </>
             )}

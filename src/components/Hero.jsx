@@ -1,5 +1,6 @@
 ﻿import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import ImgSkeleton from './ImgSkeleton';
 
 const Hero = () => {
   return (
@@ -12,16 +13,14 @@ const Hero = () => {
           {/* Top content card */}
           <div className="bg-[#C8EDF0] rounded-3xl px-6 py-8 sm:px-10 sm:py-10 flex flex-col justify-center">
             <div className="flex items-center gap-2 mb-5">
-              <svg className="w-4 h-4 text-neon-dark" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2C12 2 8 4 8 8C8 10 9 11 9 13C9 15 7 16 7 18C7 20 9 22 12 22C15 22 17 20 17 18C17 16 15 15 15 13C15 11 16 10 16 8C16 4 12 2 12 2Z"/>
-              </svg>
+              
               <span className="text-neon-dark font-semibold text-xs tracking-[0.2em]">
                 SMILE WITH CONFIDENCE
               </span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-gray-900 mb-5 leading-[1.05]">
-              Modern<br />dental care
+              Ekdant<br />dental clinic
             </h1>
 
             <p className="text-gray-500 mb-8 text-sm leading-relaxed max-w-sm">
@@ -40,9 +39,15 @@ const Hero = () => {
 
               <div className="flex items-center gap-3">
                 <div className="flex -space-x-3">
-                  <img src="https://i.pravatar.cc/40?img=12" alt="team" className="w-10 h-10 rounded-full border-2 border-white object-cover" />
-                  <img src="https://i.pravatar.cc/40?img=25" alt="team" className="w-10 h-10 rounded-full border-2 border-white object-cover" />
-                  <img src="https://i.pravatar.cc/40?img=47" alt="team" className="w-10 h-10 rounded-full border-2 border-white object-cover" />
+                  {[
+                    'https://avatars.githubusercontent.com/u/112824495?v=4',
+                    'https://avatars.githubusercontent.com/u/114106490?v=4',
+                    'https://avatars.githubusercontent.com/u/112553668?v=4',
+                  ].map((src, i) => (
+                    <span key={i} className="relative inline-block w-10 h-10 rounded-full overflow-hidden border-2 border-white shrink-0">
+                      <ImgSkeleton src={src} alt="patient" className="w-full h-full object-cover" loading="eager" />
+                    </span>
+                  ))}
                 </div>
                 <div className="flex flex-col gap-0.5">
                   <div className="flex text-yellow-400">
@@ -52,7 +57,7 @@ const Hero = () => {
                       </svg>
                     ))}
                   </div>
-                  <span className="text-[11px] text-gray-500 font-semibold tracking-widest">20+ TEAM LEADER</span>
+                  <span className="text-[11px] text-gray-500 font-semibold tracking-widest">5K+ PATIENTS</span>
                 </div>
               </div>
             </div>
@@ -62,7 +67,7 @@ const Hero = () => {
           <div className="grid grid-cols-2 gap-4">
             {/* Card 1 - Comfortable Care */}
             <div className="relative rounded-3xl overflow-hidden min-h-40 sm:min-h-56">
-              <img src="/image.png" alt="Comfortable Care" className="absolute inset-0 w-full h-full object-cover object-left-top" />
+              <ImgSkeleton src="/patients/patinet-1.jpg" alt="Comfortable Care" className="absolute inset-0 w-full h-full object-cover object-top-left" />
               <div className="absolute inset-0 bg-black/20"></div>
               <div className="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full p-2">
                 <ArrowRight className="w-4 h-4 text-white" />
@@ -77,13 +82,13 @@ const Hero = () => {
 
             {/* Card 2 - Dr. Adelia */}
             <div className="relative rounded-3xl overflow-hidden min-h-40 sm:min-h-56">
-              <img src="/image.png" alt="Dr. Adelia" className="absolute inset-0 w-full h-full object-cover object-center" />
+              <ImgSkeleton src="/patients/patient-2.png" alt="Dr. Lalit Singh" className="absolute inset-0 w-full h-full object-cover object-center" />
               <div className="absolute inset-0 bg-neon-dark/30"></div>
               <div className="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full p-2">
                 <ArrowRight className="w-4 h-4 text-white" />
               </div>
               <div className="absolute bottom-0 left-0 right-0 p-5">
-                <h3 className="text-white text-xs font-bold mb-1.5 tracking-widest">DR.ADELIA PENGESTU</h3>
+                <h3 className="text-white text-xs font-bold mb-1.5 tracking-widest">DR.Lalit Singh</h3>
                 <p className="text-white/80 text-xs leading-relaxed">
                   Relax in a patient-friendly environment designed for your comfort.
                 </p>
@@ -94,10 +99,11 @@ const Hero = () => {
 
         {/* RIGHT COLUMN - full-height image + overlaid cards */}
         <div className="relative rounded-3xl overflow-hidden">
-          <img
+          <ImgSkeleton
             src="/image.png"
             alt="Expert Dentist"
             className="w-full h-full object-cover object-top min-h-72 sm:min-h-96 lg:min-h-150"
+            loading="eager"
           />
 
           <div className="absolute bottom-0 left-0 right-0 grid grid-cols-2 gap-3 p-4">

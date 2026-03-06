@@ -11,7 +11,7 @@ const BeforeAfterSlider = () => {
       <ReactCompareSlider
         itemOne={
           <ReactCompareSliderImage
-            src="/teeth-1.jpeg"
+            src="/teeth-dirty.webp"
             alt="Before Treatment"
             aria-label="Before Treatment"
             style={{ objectFit: 'cover' }}
@@ -19,7 +19,7 @@ const BeforeAfterSlider = () => {
         }
         itemTwo={
           <ReactCompareSliderImage
-            src="/teeth-2.jpeg"
+            src="/teeth-clean.webp"
             alt="After Treatment"
             aria-label="After Treatment"
             style={{ objectFit: 'cover' }}
@@ -65,7 +65,7 @@ const serviceCategories = [
       { name: 'SS RCT', price: '₹4,000', note: '' },
       { name: 'PFM Crown', price: '₹2,500', note: '' },
       { name: 'PFM Crown (5 Year Warranty)', price: '₹3,500', note: '' },
-      { name: 'Zirconia Crown', price: '₹6,500', note: '10 Year Warranty' },
+      { name: 'Zirconia Crown', price: '₹8,000', note: '10 Year Warranty' },
       { name: 'Metal Crown', price: '₹1,800', note: '' },
     ],
   },
@@ -132,9 +132,7 @@ const ServicesPage = () => {
         {/* Header */}
         <section className="bg-[#C8EDF0] rounded-3xl px-5 sm:px-10 py-10 mt-4 mb-4">
           <div className="flex items-center gap-2 mb-4">
-            <svg className="w-4 h-4 text-neon-dark" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2C12 2 8 4 8 8C8 10 9 11 9 13C9 15 7 16 7 18C7 20 9 22 12 22C15 22 17 20 17 18C17 16 15 15 15 13C15 11 16 10 16 8C16 4 12 2 12 2Z" />
-            </svg>
+             <img src="/ekdant_logo-black.png" alt="Ekdant Logo" className="w-8 h-8 object-contain" />
             <span className="text-neon-dark font-semibold text-xs tracking-[0.2em]">OUR SERVICES</span>
           </div>
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">

@@ -1,25 +1,24 @@
 import React from 'react';
+import ImgSkeleton from './ImgSkeleton';
 
-const specialists = [
-  {
-    name: 'DR. REZWAN HASNAT',
-    role: 'SENIOR DOCTOR',
-    imgPosition: 'object-center object-top',
-    bg: 'bg-gray-200',
-  },
-  {
-    name: 'DR. SEPTIAN GALIH',
-    role: 'DENTISTRY SPECIALIST',
-    imgPosition: 'object-center',
-    bg: 'bg-[#1BBDC4]',
-  },
-  {
-    name: 'DR. USMAN RAHMAN',
-    role: 'Dentistry Specialist',
-    imgPosition: 'object-right object-top',
-    bg: 'bg-gray-300',
-  },
-];
+const doctor = {
+  name: 'Dr. Lalit Narayan Singh',
+  qualification: 'BDS, MDS',
+  role: 'Oral Physician & Radiologist',
+  experience: '9+ Years of Experience',
+  img: '/doctor.png',
+  imgPosition: 'object-center object-top',
+  memberships: [
+    'Life Member — Indian Academy of Oral Medicine and Radiology',
+    'Life Member — National Medicose Organisation',
+    'Life Member — Indian Dental Association',
+  ],
+  experience_details: [
+    'Ex- Assistant Professor, DJ College of Dental Sciences & Research, Modinagar',
+    'Ex- Senior Dental Surgeon, Modi Hospital, Modinagar',
+    'Ex- Assistant Professor, Government Medical College, Sultanpur',
+  ],
+};
 
 const Team = () => {
   return (
@@ -27,35 +26,71 @@ const Team = () => {
 
       {/* Tag */}
       <div className="flex items-center gap-2 mb-4">
-        <svg className="w-4 h-4 text-neon-dark" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 2C12 2 8 4 8 8C8 10 9 11 9 13C9 15 7 16 7 18C7 20 9 22 12 22C15 22 17 20 17 18C17 16 15 15 15 13C15 11 16 10 16 8C16 4 12 2 12 2Z"/>
-        </svg>
-        <span className="text-neon-dark font-semibold text-xs tracking-[0.2em]">MEET OUR SPECIALISTS</span>
+        <img src="/ekdant_logo-black.png" alt="Ekdant Logo" className="w-8 h-8 object-contain" />
+        <span className="text-neon-dark font-semibold text-xs tracking-[0.2em]">MEET OUR SPECIALIST</span>
       </div>
 
       {/* Heading */}
       <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal text-gray-900 mb-6 sm:mb-10 leading-[1.15] max-w-2xl">
-        Dedicated Team of Certified<br className="hidden sm:inline" />Dentists Committed to Your Smile.
+        Expert Care by a Certified<br className="hidden sm:inline" />Dental Professional.
       </h2>
 
-      {/* Doctor cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        {specialists.map((doc, i) => (
-          <div key={i} className={`relative rounded-3xl overflow-hidden h-96 sm:h-[420px] md:h-[480px] ${doc.bg}`}>
-            <img
-              src="/image.png"
-              alt={doc.name}
-              className={`w-full h-full object-cover ${doc.imgPosition}`}
-            />
-            {/* Gradient overlay */}
-            <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
-            {/* Name & role */}
-            <div className="absolute bottom-0 left-0 right-0 p-5">
-              <p className="text-white text-sm font-bold tracking-widest leading-snug">{doc.name}</p>
-              <p className="text-white/70 text-xs tracking-wider mt-0.5">{doc.role}</p>
-            </div>
+      {/* Doctor card */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+
+        {/* Left — Photo */}
+        <div className={`relative rounded-3xl overflow-hidden min-h-96 md:min-h-120 ${doctor.bg ?? 'bg-gray-200'}`}>
+          <ImgSkeleton
+            src={doctor.img}
+            alt={doctor.name}
+            className={`absolute inset-0 w-full h-full object-cover ${doctor.imgPosition}`}
+          />
+          <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 p-6">
+            <p className="text-white text-lg font-bold tracking-widest leading-snug">{doctor.name}</p>
+            <p className="text-white/80 text-sm tracking-wide mt-0.5">{doctor.qualification}</p>
+            <p className="text-white/70 text-xs tracking-wider mt-0.5">{doctor.role}</p>
           </div>
-        ))}
+        </div>
+
+        {/* Right — Details */}
+        <div className="bg-white rounded-3xl p-6 sm:p-8 flex flex-col gap-6">
+
+          {/* Experience badge */}
+          <div className="inline-flex items-center gap-2 bg-[#C8EDF0] text-neon-dark text-xs font-bold tracking-widest px-4 py-2 rounded-full w-fit">
+            {doctor.experience}
+          </div>
+
+          {/* Past Positions */}
+          <div>
+            <h4 className="text-gray-900 font-semibold text-sm tracking-widest mb-3">PAST POSITIONS</h4>
+            <ul className="flex flex-col gap-2.5">
+              {doctor.experience_details.map((item, i) => (
+                <li key={i} className="flex items-start gap-2.5 text-gray-600 text-sm leading-relaxed">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-neon-dark shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Divider */}
+          <div className="border-t border-gray-100" />
+
+          {/* Memberships */}
+          <div>
+            <h4 className="text-gray-900 font-semibold text-sm tracking-widest mb-3">MEMBERSHIPS</h4>
+            <ul className="flex flex-col gap-2.5">
+              {doctor.memberships.map((item, i) => (
+                <li key={i} className="flex items-start gap-2.5 text-gray-600 text-sm leading-relaxed">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-neon-dark shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+        </div>
       </div>
     </section>
   );
