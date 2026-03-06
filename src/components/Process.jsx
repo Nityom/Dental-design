@@ -6,7 +6,7 @@ const steps = [
   {
     title: 'Deliver High Quality Care',
     description: 'Providing dental treatments with international standards and skilled professionals.',
-    img: '/treatments/treatment-6.png',
+    img: '/treatments/treatment-6.jpeg',
     imgPosition: 'object-center',
   },
   {
