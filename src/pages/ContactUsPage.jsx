@@ -124,7 +124,7 @@ const ContactUsPage = () => {
                 <div>
                   <p className="text-gray-900 font-semibold text-sm">Address</p>
                   <p className="text-gray-600 text-sm leading-relaxed">
-                    Gol Chauraha, Kataka Bypass,<br />Andawa Rd, Jhusi,<br />Uttar Pradesh – 211019
+                    Andawa Tiraha, Sahson Road,<br />beside Bikaner Mishthan Bhandar, Andawa,<br />Jhusi, Prayagraj – 211019
                   </p>
                 </div>
               </div>

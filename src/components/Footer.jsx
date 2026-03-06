@@ -30,7 +30,7 @@ export default function Footer() {
             <h2 className="text-white text-xl sm:text-2xl lg:text-3xl font-bold leading-snug max-w-xs">
               We're here to help you achieve a healthy, confident smile.
             </h2>
-            <p className="text-white/60 text-sm mt-2">Ekdant Dental Clinic, Jhusi, Uttar Pradesh</p>
+            <p className="text-white/60 text-sm mt-2">Andawa, Jhusi, Prayagraj – 211019</p>
           </div>
           <div className="flex gap-2">
             <a
@@ -85,7 +85,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               <li className="flex items-start gap-2 text-white/60 text-xs sm:text-sm">
                 <MapPin size={14} className="text-white/80 shrink-0 mt-0.5" />
-                <span>Gol Chauraha, Kataka Bypass, Andawa Rd, Jhusi, UP – 211019</span>
+                <span>Andawa Tiraha, Sahson Road, beside Bikaner Mishthan Bhandar, Andawa, Jhusi, Prayagraj – 211019</span>
               </li>
               <li className="flex items-center gap-2 text-white/60 text-xs sm:text-sm">
                 <Phone size={14} className="text-white/80 shrink-0" />
