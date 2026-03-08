@@ -49,9 +49,7 @@ const AboutUsPage = () => {
         {/* Hero Card */}
         <section className="bg-[#C8EDF0] rounded-3xl px-5 sm:px-10 py-10 sm:py-14 mt-4 mb-4">
           <div className="flex items-center gap-2 mb-4">
-            <svg className="w-4 h-4 text-neon-dark" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2C12 2 8 4 8 8C8 10 9 11 9 13C9 15 7 16 7 18C7 20 9 22 12 22C15 22 17 20 17 18C17 16 15 15 15 13C15 11 16 10 16 8C16 4 12 2 12 2Z" />
-            </svg>
+            <img src="/ekdant_logo-black.png" alt="Ekdant Logo" className="w-8 h-8 object-contain" />
             <span className="text-neon-dark font-semibold text-xs tracking-[0.2em]">ABOUT US</span>
           </div>
 
@@ -110,6 +108,61 @@ const AboutUsPage = () => {
                     15+ Professional Certifications
                   </li>
                 </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Dr. B. K. Rai — Second Doctor */}
+        <section className="bg-[#C8EDF0] rounded-3xl px-5 sm:px-10 py-10 sm:py-14 mb-4">
+          <div className="flex items-center gap-2 mb-4">
+             <img src="/ekdant_logo-black.png" alt="Ekdant Logo" className="w-8 h-8 object-contain" />
+            <span className="text-neon-dark font-semibold text-xs tracking-[0.2em]">OUR TEAM</span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_1.6fr] gap-8 items-center">
+            {/* Doctor Image */}
+            <div className="rounded-3xl overflow-hidden max-h-125">
+              <img
+                src="/doctor-2.png"
+                alt="Dr. B. K. Rai"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+
+            {/* Doctor Info */}
+            <div className="flex flex-col gap-5">
+              <div>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+                  Dr. B. K. Rai
+                </h2>
+                <p className="text-neon-dark font-semibold text-lg mt-1">BDS</p>
+                <p className="text-gray-600 text-base mt-1">Dental Surgeon</p>
+              </div>
+
+              {/* Qualifications */}
+              <div className="bg-white rounded-2xl p-5">
+                <div className="flex items-center gap-2 mb-3">
+                  <GraduationCap className="w-5 h-5 text-neon-dark" />
+                  <h3 className="text-gray-900 font-semibold text-sm tracking-wide">QUALIFICATIONS</h3>
+                </div>
+                <ul className="space-y-1.5">
+                  <li className="text-gray-700 text-sm flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-neon-dark shrink-0" />
+                    Bachelor of Dental Surgery (BDS)
+                  </li>
+                  <li className="text-gray-700 text-sm flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-neon-dark shrink-0" />
+                    Dental Surgeon
+                  </li>
+                </ul>
+              </div>
+
+              {/* About */}
+              <div className="bg-white rounded-2xl p-5">
+                <p className="text-gray-600 text-sm leading-relaxed">
+                  Dr. B. K. Rai is a dedicated dental surgeon at Ekdant Dental Clinic, committed to providing quality dental care with a gentle and patient-centred approach. He brings clinical expertise and a caring attitude to every patient interaction.
+                </p>
               </div>
             </div>
           </div>
