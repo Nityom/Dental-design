@@ -47,7 +47,11 @@ const Services = () => {
         </div>
 
         {/* Learn More button */}
-        <Link to="/services" className="bg-neon-dark text-white pl-6 pr-3 py-3 rounded-full font-semibold text-xs tracking-widest flex items-center gap-3 hover:bg-neon-darker transition-all shrink-0">
+        <Link 
+          to="/services" 
+          aria-label="Learn more about our dental services"
+          className="bg-neon-dark text-white pl-6 pr-3 py-3 rounded-full font-semibold text-xs tracking-widest flex items-center gap-3 hover:bg-neon-darker transition-all shrink-0"
+        >
           LEARN MORE
           <div className="bg-white rounded-full p-1.5">
             <ArrowRight className="w-4 h-4 text-neon-dark" />

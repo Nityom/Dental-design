@@ -74,34 +74,34 @@ function App() {
       <ScrollRestoration />
       {loading && <Spinner />}
       <ScrollToTop />
-      <div className={`min-h-screen bg-white transition-opacity duration-500 ${loading ? 'opacity-0' : 'opacity-100'}`}>
+      <main className={`min-h-screen bg-white transition-opacity duration-500 ${loading ? 'opacity-0' : 'opacity-100'}`}>
         <Suspense fallback={<Spinner />}>
           <Routes>
-          {/* Home page – has its own Navbar inside a fixed wrapper */}
-          <Route
-            path="/"
-            element={
-              <>
-                <div className="fixed top-0 left-0 right-0 z-50 px-4">
-                  <div className="container mx-auto">
-                    <Navbar />
+            {/* Home page – has its own Navbar inside a fixed wrapper */}
+            <Route
+              path="/"
+              element={
+                <>
+                  <div className="fixed top-0 left-0 right-0 z-50 px-4">
+                    <div className="container mx-auto">
+                      <Navbar />
+                    </div>
                   </div>
-                </div>
-                <div className="container mx-auto px-4 pt-16 sm:pt-20 lg:pt-24 pb-6">
-                  <HomePage />
-                </div>
-              </>
-            }
-          />
-          <Route path="/about" element={<AboutUsPage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/contact" element={<ContactUsPage />} />
-          <Route path="/gallery" element={<TreatmentsPage />} />
-          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-          <Route path="/terms" element={<TermsPage />} />
+                  <div className="container mx-auto px-4 pt-16 sm:pt-20 lg:pt-24 pb-6">
+                    <HomePage />
+                  </div>
+                </>
+              }
+            />
+            <Route path="/about" element={<AboutUsPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/contact" element={<ContactUsPage />} />
+            <Route path="/gallery" element={<TreatmentsPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
           </Routes>
         </Suspense>
-      </div>
+      </main>
     </BrowserRouter>
   )
 }

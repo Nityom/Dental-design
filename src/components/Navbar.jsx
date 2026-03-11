@@ -45,10 +45,9 @@ const Navbar = () => {
               to={to}
               end={to === '/'}
               className={({ isActive }) =>
-                `font-medium text-sm tracking-wide transition-all ${
-                  isActive
-                    ? 'text-white underline underline-offset-4 decoration-2'
-                    : 'text-white/80 hover:text-white hover:opacity-90'
+                `font-medium text-sm tracking-wide transition-all ${isActive
+                  ? 'text-white underline underline-offset-4 decoration-2'
+                  : 'text-white/80 hover:text-white hover:opacity-90'
                 }`
               }
             >
@@ -98,8 +97,7 @@ const Navbar = () => {
               to={to}
               end={to === '/'}
               className={({ isActive }) =>
-                `font-medium text-sm tracking-wide py-2.5 px-3 rounded-xl transition-colors ${
-                  isActive ? 'bg-white/20 text-white' : 'text-white/90 hover:bg-white/15'
+                `font-medium text-sm tracking-wide py-2.5 px-3 rounded-xl transition-colors ${isActive ? 'bg-white/20 text-white' : 'text-white/90 hover:bg-white/15'
                 }`
               }
               onClick={() => setMenuOpen(false)}

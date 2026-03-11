@@ -14,7 +14,7 @@ const Hero = () => {
           {/* Top content card */}
           <div className="bg-[#C8EDF0] rounded-3xl px-6 py-8 sm:px-10 sm:py-10 flex flex-col justify-center">
             <div className="flex items-center gap-2 mb-5">
-              
+
               <span className="text-neon-dark font-semibold text-xs tracking-[0.2em]">
                 SMILE WITH CONFIDENCE
               </span>
@@ -101,10 +101,11 @@ const Hero = () => {
         {/* RIGHT COLUMN - full-height image + overlaid cards */}
         <div className="relative rounded-3xl overflow-hidden">
           <ImgSkeleton
-            src="/image.png"
+            src="/image.jpg"
             alt="Expert Dentist"
             className="w-full h-full object-cover object-top min-h-72 sm:min-h-96 lg:min-h-150"
             loading="eager"
+            fetchPriority="high"
           />
 
           <div className="absolute bottom-0 left-0 right-0 grid grid-cols-2 gap-3 p-4">

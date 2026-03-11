@@ -7,7 +7,7 @@ const About = () => {
 
       {/* Tag */}
       <div className="flex items-center gap-2 mb-4">
-     <img src="/ekdant_logo-black.png" alt="Ekdant Logo" className="w-8 h-8 object-contain" />
+        <img src="/ekdant_logo-black.png" alt="Ekdant Logo" className="w-8 h-8 object-contain" />
         <span className="text-neon-dark font-semibold text-xs tracking-[0.2em]">ABOUT US</span>
       </div>
 
@@ -22,7 +22,7 @@ const About = () => {
         {/* Image */}
         <div className="rounded-3xl overflow-hidden min-h-60 sm:min-h-80">
           <img
-            src="/patients/patient.png"
+            src="/patients/patient.jpg"
             alt="Dentist providing care"
             className="w-full h-full object-cover object-center"
           />
