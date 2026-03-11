@@ -93,7 +93,10 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2 text-white/60 text-xs sm:text-sm">
                 <Mail size={14} className="text-white/80 shrink-0" />
-                <a href="mailto:singhlalit347@gmail.com" className="hover:text-white transition-colors">singhlalit347@gmail.com</a>
+                <a href="mailto:drlalit@ekdantdentalclinics.com" className="hover:text-white transition-colors">drlalit@ekdantdentalclinics.com</a>
+              </li> <li className="flex items-center gap-2 text-white/60 text-xs sm:text-sm">
+                <Mail size={14} className="text-white/80 shrink-0" />
+                <a href="mailto:ankita@ekdantdentalclinics.com" className="hover:text-white transition-colors">ankita@ekdantdentalclinics.com</a>
               </li>
               <li className="flex items-center gap-2 text-white/60 text-xs sm:text-sm">
                 <Clock size={14} className="text-white/80 shrink-0" />

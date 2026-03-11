@@ -96,7 +96,7 @@ const ContactUsPage = () => {
         {/* Header */}
         <section className="bg-[#C8EDF0] rounded-3xl px-5 sm:px-10 py-10 mt-4 mb-4">
           <div className="flex items-center gap-2 mb-4">
-               <img src="/ekdant_logo-black.png" alt="Ekdant Logo" className="w-8 h-8 object-contain" />
+            <img src="/ekdant_logo-black.png" alt="Ekdant Logo" className="w-8 h-8 object-contain" />
             <span className="text-neon-dark font-semibold text-xs tracking-[0.2em]">CONTACT US</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 leading-tight max-w-xl">
@@ -147,8 +147,11 @@ const ContactUsPage = () => {
                 </div>
                 <div>
                   <p className="text-gray-900 font-semibold text-sm">Email</p>
-                  <a href="mailto:singhlalit347@gmail.com" className="text-neon-darker font-semibold text-sm hover:underline">
-                    singhlalit347@gmail.com
+                  <a href="mailto:drlalit@ekdantdentalclinics.com" className="text-neon-darker font-semibold text-sm hover:underline">
+                    drlalit@ekdantdentalclinics.com
+                  </a>
+                  <a href="mailto:ankita@ekdantdentalclinics.com" className="text-neon-darker font-semibold text-sm hover:underline">
+                    ankita@ekdantdentalclinics.com
                   </a>
                 </div>
               </div>

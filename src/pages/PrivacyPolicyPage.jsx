@@ -45,7 +45,7 @@ We do not use your information for unsolicited marketing or share it with third-
 • Request access to the personal information we hold about you
 • Request correction of inaccurate information
 • Request deletion of your data from our records
-To exercise any of these rights, please contact us at singhlalit347@gmail.com or call 094152 52552.`,
+To exercise any of these rights, please contact us at drlalit@ekdantdentalclinics.com or call 094152 52552.`,
   },
   {
     title: 'Changes to This Policy',
@@ -105,8 +105,8 @@ const PrivacyPolicyPage = () => {
           <h2 className="text-white font-bold text-lg mb-1">Questions about this policy?</h2>
           <p className="text-white/70 text-sm mb-4">Contact us and we'll be happy to clarify.</p>
           <div className="flex flex-col sm:flex-row gap-3">
-            <a href="mailto:singhlalit347@gmail.com" className="bg-white text-neon-darker font-semibold text-xs px-5 py-2.5 rounded-full hover:bg-opacity-90 transition-all w-fit">
-              singhlalit347@gmail.com
+            <a href="mailto:drlalit@ekdantdentalclinics.com" className="bg-white text-neon-darker font-semibold text-xs px-5 py-2.5 rounded-full hover:bg-opacity-90 transition-all w-fit">
+              drlalit@ekdantdentalclinics.com
             </a>
             <a href="tel:+919415252552" className="bg-white/20 text-white font-semibold text-xs px-5 py-2.5 rounded-full hover:bg-white/30 transition-all w-fit">
               094152 52552

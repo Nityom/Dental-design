@@ -7,6 +7,7 @@ const navLinks = [
   { label: 'ABOUT US', to: '/about' },
   { label: 'SERVICES', to: '/services' },
   { label: 'GALLERY', to: '/gallery' },
+  { label: 'BLOGS', to: 'https://blog.ekdantdentalclinics.com', external: true },
   { label: 'CONTACT', to: '/contact' },
 ];
 
@@ -28,7 +29,17 @@ const Navbar = () => {
 
         {/* Desktop nav links */}
         <div className="hidden lg:flex items-center gap-10">
-          {navLinks.map(({ label, to }) => (
+          {navLinks.map(({ label, to, external }) => external ? (
+            <a
+              key={label}
+              href={to}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-sm tracking-wide transition-all text-white/80 hover:text-white hover:opacity-90"
+            >
+              {label}
+            </a>
+          ) : (
             <NavLink
               key={label}
               to={to}
@@ -70,7 +81,18 @@ const Navbar = () => {
       {/* Mobile drawer */}
       {menuOpen && (
         <div className="lg:hidden border-t border-white/20 px-4 py-4 flex flex-col gap-1">
-          {navLinks.map(({ label, to }) => (
+          {navLinks.map(({ label, to, external }) => external ? (
+            <a
+              key={label}
+              href={to}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-sm tracking-wide py-2.5 px-3 rounded-xl transition-colors text-white/90 hover:bg-white/15"
+              onClick={() => setMenuOpen(false)}
+            >
+              {label}
+            </a>
+          ) : (
             <NavLink
               key={label}
               to={to}

@@ -101,8 +101,8 @@ const TermsPage = () => {
           <h2 className="text-white font-bold text-lg mb-1">Have a question about these terms?</h2>
           <p className="text-white/70 text-sm mb-4">Reach out and we'll be happy to help.</p>
           <div className="flex flex-col sm:flex-row gap-3">
-            <a href="mailto:singhlalit347@gmail.com" className="bg-white text-neon-darker font-semibold text-xs px-5 py-2.5 rounded-full hover:bg-opacity-90 transition-all w-fit">
-              singhlalit347@gmail.com
+            <a href="mailto:drlalit@ekdantdentalclinics.com" className="bg-white text-neon-darker font-semibold text-xs px-5 py-2.5 rounded-full hover:bg-opacity-90 transition-all w-fit">
+              drlalit@ekdantdentalclinics.com
             </a>
             <a href="tel:+919415252552" className="bg-white/20 text-white font-semibold text-xs px-5 py-2.5 rounded-full hover:bg-white/30 transition-all w-fit">
               094152 52552
