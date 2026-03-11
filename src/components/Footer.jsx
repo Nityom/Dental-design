@@ -1,4 +1,4 @@
-import { ArrowRight, Instagram, Phone, Mail, MapPin, Clock } from 'lucide-react'
+import { ArrowRight, Instagram, Phone, Mail, MapPin, Clock, Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const quickLinks = [
@@ -32,22 +32,43 @@ export default function Footer() {
             </h2>
             <p className="text-white/60 text-sm mt-2">Andawa, Jhusi, Prayagraj – 211019</p>
           </div>
-          <div className="flex gap-2">
-            <a
-              href="https://www.instagram.com/ekdant41"
-              target="_blank"
+          <div className="flex flex-col sm:items-end gap-5">
+            {/* Socials */}
+            <div className="flex gap-2">
+              <a
+                href="https://www.instagram.com/ekdant41"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram size={14} className="text-white" />
+              </a>
+              <a
+                href="tel:+919415252552"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors"
+                aria-label="Phone"
+              >
+                <Phone size={14} className="text-white" />
+              </a>
+            </div>
+
+            {/* Google Review Button */}
+            <a 
+              href="https://search.google.com/local/writereview?placeid=ChIJd2eRyxBLhTkRivpuTVEg0bM" 
+              target="_blank" 
               rel="noopener noreferrer"
-              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors"
-              aria-label="Instagram"
+              className="flex items-center gap-3.5 hover:opacity-90 transition-opacity"
             >
-              <Instagram size={14} className="text-white" />
-            </a>
-            <a
-              href="tel:+919415252552"
-              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors"
-              aria-label="Phone"
-            >
-              <Phone size={14} className="text-white" />
+              <div className="w-[52px] h-[52px] rounded-[18px] bg-white/20 p-1.5 flex items-center justify-center shrink-0">
+                <div className="w-full h-full bg-white rounded-xl flex items-center justify-center shadow-sm">
+                  <Star className="w-[22px] h-[22px] fill-[#FFC107] text-[#FFC107]" />
+                </div>
+              </div>
+              <div className="flex flex-col items-start text-left">
+                <span className="text-white/70 text-[13px] font-medium tracking-wide">Write A Review</span>
+                <span className="text-white font-bold text-[17px] leading-tight mt-0.5">Share Your Experience</span>
+              </div>
             </a>
           </div>
         </div>

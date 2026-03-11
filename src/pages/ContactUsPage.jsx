@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, Phone, Mail, Clock, Instagram, ArrowRight, CheckCircle } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Instagram, ArrowRight, CheckCircle, Star } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
@@ -146,13 +146,15 @@ const ContactUsPage = () => {
                   <Mail className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <p className="text-gray-900 font-semibold text-sm">Email</p>
-                  <a href="mailto:drlalit@ekdantdentalclinics.com" className="text-neon-darker font-semibold text-sm hover:underline">
-                    drlalit@ekdantdentalclinics.com
-                  </a>
-                  <a href="mailto:ankita@ekdantdentalclinics.com" className="text-neon-darker font-semibold text-sm hover:underline">
-                    ankita@ekdantdentalclinics.com
-                  </a>
+                  <p className="text-gray-900 font-semibold text-sm mb-1">Email</p>
+                  <div className="flex flex-col gap-1">
+                    <a href="mailto:drlalit@ekdantdentalclinics.com" className="text-neon-darker font-semibold text-sm hover:underline break-all">
+                      drlalit@ekdantdentalclinics.com
+                    </a>
+                    <a href="mailto:ankita@ekdantdentalclinics.com" className="text-neon-darker font-semibold text-sm hover:underline break-all">
+                      ankita@ekdantdentalclinics.com
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -190,6 +192,28 @@ const ContactUsPage = () => {
                     @ekdant41
                   </a>
                 </div>
+              </div>
+
+              {/* Google Review Link */}
+              <div className="pt-2">
+                <a 
+                  href="https://search.google.com/local/writereview?placeid=ChIJd2eRyxBLhTkRivpuTVEg0bM" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3.5 bg-neon-dark px-5 py-3.5 rounded-2xl hover:bg-neon-darker transition-colors"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-white/20 p-1 flex items-center justify-center shrink-0">
+                    <div className="w-full h-full bg-white rounded-lg flex items-center justify-center shadow-sm">
+                      <Star className="w-[18px] h-[18px] fill-[#FFC107] text-[#FFC107]" />
+                    </div>
+                  </div>
+                  <div className="flex flex-col items-start text-left">
+                    <span className="text-white/80 text-[11px] font-bold tracking-widest uppercase mb-0.5">Write A Review</span>
+                    <span className="text-white font-semibold text-[15px] leading-tight flex items-center gap-1.5">
+                      Share Your Experience 
+                    </span>
+                  </div>
+                </a>
               </div>
             </div>
 
