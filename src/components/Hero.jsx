@@ -1,5 +1,6 @@
-﻿import React from 'react';
+import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import ImgSkeleton from './ImgSkeleton';
 
 const Hero = () => {
@@ -30,12 +31,12 @@ const Hero = () => {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-              <button className="bg-neon-dark text-white pl-6 pr-3 py-3 rounded-full font-semibold text-xs tracking-widest flex items-center gap-3 hover:bg-neon-darker transition-all">
+              <Link to="/contact" className="bg-neon-dark text-white pl-6 pr-3 py-3 rounded-full font-semibold text-xs tracking-widest flex items-center gap-3 hover:bg-neon-darker transition-all">
                 BOOK APPOINTMENT
                 <div className="bg-white rounded-full p-1.5">
                   <ArrowRight className="w-4 h-4 text-neon-dark" />
                 </div>
-              </button>
+              </Link>
 
               <div className="flex items-center gap-3">
                 <div className="flex -space-x-3">
