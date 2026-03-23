@@ -17,6 +17,14 @@ const services = [
   'Dentures',
 ]
 
+const socialLinks = [
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/ekdant41',
+    Icon: Instagram,
+  },
+]
+
 export default function Footer() {
   return (
     <footer className="bg-neon-darker rounded-3xl overflow-hidden mx-2 sm:mx-4 mb-4 mt-4">
@@ -35,15 +43,19 @@ export default function Footer() {
           <div className="flex flex-col sm:items-end gap-5">
             {/* Socials */}
             <div className="flex gap-2">
-              <a
-                href="https://www.instagram.com/ekdant41"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram size={14} className="text-white" />
-              </a>
+              {socialLinks.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors"
+                  aria-label={label}
+                  title={label}
+                >
+                  <Icon size={14} className="text-white" />
+                </a>
+              ))}
               <a
                 href="tel:+919415252552"
                 className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors"

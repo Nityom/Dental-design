@@ -12,6 +12,205 @@ const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'))
 const TermsPage = lazy(() => import('./pages/TermsPage'))
 const TreatmentsPage = lazy(() => import('./pages/TreatmentsPage'))
 
+const siteUrl = 'https://ekdantdentalclinics.com'
+
+const organizationSchema = {
+  '@type': 'Dentist',
+  name: 'Ekdant Dental Clinic',
+  url: siteUrl,
+  telephone: '+919415252552',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Andawa Tiraha, Sahson Road, beside Bikaner Mishthan Bhandar',
+    addressLocality: 'Jhusi, Prayagraj',
+    postalCode: '211019',
+    addressCountry: 'IN',
+  },
+}
+
+const routeSeo = {
+  '/': {
+    title: 'Best Dental Clinic in Jhusi Prayagraj | Ekdant Dental Clinic',
+    description:
+      'Ekdant Dental Clinic in Jhusi offers root canals, implants, braces, and family dental care in Prayagraj. Call now to book your appointment.',
+    path: '/',
+  },
+  '/about': {
+    title: 'About Ekdant Dental Clinic | Expert Dentist in Jhusi Prayagraj',
+    description:
+      'Learn about Ekdant Dental Clinic, our dental team, modern technology, and our patient-first approach to quality oral healthcare.',
+    path: '/about',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'AboutPage',
+          '@id': `${siteUrl}/about#webpage`,
+          url: `${siteUrl}/about`,
+          name: 'About Ekdant Dental Clinic',
+          description:
+            'Learn about Ekdant Dental Clinic, our dental team, modern technology, and our patient-first approach to quality oral healthcare.',
+          inLanguage: 'en-IN',
+          isPartOf: {
+            '@id': `${siteUrl}/#website`,
+          },
+          about: {
+            '@id': `${siteUrl}/#organization`,
+          },
+        },
+        {
+          ...organizationSchema,
+          '@id': `${siteUrl}/#organization`,
+        },
+      ],
+    },
+  },
+  '/services': {
+    title: 'Dental Services in Jhusi Prayagraj | Ekdant Dental Clinic',
+    description:
+      'Explore complete dental services including cleaning, fillings, root canal, crowns, braces, and smile care at Ekdant Dental Clinic.',
+    path: '/services',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Service',
+          '@id': `${siteUrl}/services#service`,
+          serviceType: 'Comprehensive Dental Care',
+          provider: {
+            '@id': `${siteUrl}/#organization`,
+          },
+          areaServed: 'Prayagraj, Uttar Pradesh, India',
+          availableChannel: {
+            '@type': 'ServiceChannel',
+            serviceUrl: `${siteUrl}/services`,
+          },
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: 'Dental Services',
+            itemListElement: [
+              { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Teeth Whitening' } },
+              { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Root Canal Treatment' } },
+              { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Dental Implants' } },
+              { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Orthodontic Braces' } },
+            ],
+          },
+        },
+        {
+          ...organizationSchema,
+          '@id': `${siteUrl}/#organization`,
+        },
+      ],
+    },
+  },
+  '/contact': {
+    title: 'Contact Ekdant Dental Clinic | Book Dental Appointment',
+    description:
+      'Contact Ekdant Dental Clinic in Andawa, Jhusi, Prayagraj. Call, email, or book an appointment for trusted dental treatment.',
+    path: '/contact',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'ContactPage',
+          '@id': `${siteUrl}/contact#webpage`,
+          url: `${siteUrl}/contact`,
+          name: 'Contact Ekdant Dental Clinic',
+          description:
+            'Contact Ekdant Dental Clinic in Andawa, Jhusi, Prayagraj. Call, email, or book an appointment for trusted dental treatment.',
+          inLanguage: 'en-IN',
+          mainEntity: {
+            '@id': `${siteUrl}/#organization`,
+          },
+        },
+        {
+          ...organizationSchema,
+          '@id': `${siteUrl}/#organization`,
+          contactPoint: {
+            '@type': 'ContactPoint',
+            contactType: 'customer service',
+            telephone: '+919415252552',
+            areaServed: 'IN',
+            availableLanguage: ['en', 'hi'],
+          },
+        },
+      ],
+    },
+  },
+  '/gallery': {
+    title: 'Dental Treatments Gallery | Ekdant Dental Clinic Prayagraj',
+    description:
+      'View dental treatment highlights, services, and outcomes at Ekdant Dental Clinic in Jhusi, Prayagraj.',
+    path: '/gallery',
+  },
+  '/privacy-policy': {
+    title: 'Privacy Policy | Ekdant Dental Clinic',
+    description:
+      'Read the privacy policy for Ekdant Dental Clinic website, including data collection, contact forms, and user privacy protection.',
+    path: '/privacy-policy',
+  },
+  '/terms': {
+    title: 'Terms and Conditions | Ekdant Dental Clinic',
+    description:
+      'Read the website terms and conditions for Ekdant Dental Clinic, including usage terms, liabilities, and user responsibilities.',
+    path: '/terms',
+  },
+}
+
+function updateMeta(selector, attribute, value) {
+  const tag = document.querySelector(selector)
+  if (tag) tag.setAttribute(attribute, value)
+}
+
+function updateRouteJsonLd(data) {
+  const scriptId = 'route-jsonld'
+  const existing = document.getElementById(scriptId)
+
+  if (!data) {
+    if (existing) existing.remove()
+    return
+  }
+
+  const script = existing || document.createElement('script')
+  script.setAttribute('id', scriptId)
+  script.setAttribute('type', 'application/ld+json')
+  script.textContent = JSON.stringify(data)
+
+  if (!existing) {
+    document.head.appendChild(script)
+  }
+}
+
+function RouteSeo() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const fallback = routeSeo['/']
+    const data = routeSeo[pathname] || fallback
+    const canonicalUrl = `${siteUrl}${data.path}`
+
+    document.title = data.title
+
+    updateMeta('meta[name="description"]', 'content', data.description)
+    updateMeta('meta[name="title"]', 'content', data.title)
+
+    updateMeta('meta[property="og:title"]', 'content', data.title)
+    updateMeta('meta[property="og:description"]', 'content', data.description)
+    updateMeta('meta[property="og:url"]', 'content', canonicalUrl)
+
+    updateMeta('meta[property="twitter:title"]', 'content', data.title)
+    updateMeta('meta[property="twitter:description"]', 'content', data.description)
+    updateMeta('meta[property="twitter:url"]', 'content', canonicalUrl)
+
+    const canonical = document.querySelector('link[rel="canonical"]')
+    if (canonical) canonical.setAttribute('href', canonicalUrl)
+
+    updateRouteJsonLd(data.jsonLd)
+  }, [pathname])
+
+  return null
+}
+
 function Spinner() {
   return (
     <div className="fixed inset-0 z-9999 flex flex-col items-center justify-center bg-white">
@@ -56,25 +255,12 @@ function ScrollToTop() {
 }
 
 function App() {
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    // If page already loaded (e.g. hot reload), skip
-    if (document.readyState === 'complete') {
-      setLoading(false)
-      return
-    }
-    const handleLoad = () => setLoading(false)
-    window.addEventListener('load', handleLoad)
-    return () => window.removeEventListener('load', handleLoad)
-  }, [])
-
   return (
     <BrowserRouter>
+      <RouteSeo />
       <ScrollRestoration />
-      {loading && <Spinner />}
       <ScrollToTop />
-      <main className={`min-h-screen bg-white transition-opacity duration-500 ${loading ? 'opacity-0' : 'opacity-100'}`}>
+      <main className="min-h-screen bg-white">
         <Suspense fallback={<Spinner />}>
           <Routes>
             {/* Home page – has its own Navbar inside a fixed wrapper */}

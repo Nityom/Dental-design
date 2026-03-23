@@ -12,3 +12,24 @@
 body {
   font-family: var(--font-family-manrope);
 }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (max-width: 640px) {
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+  }
+
+  p,
+  li {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+}
