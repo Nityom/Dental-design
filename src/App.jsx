@@ -30,12 +30,60 @@ const organizationSchema = {
 
 const routeSeo = {
   '/': {
+    label: 'Home',
     title: 'Best Dental Clinic in Jhusi Prayagraj | Ekdant Dental Clinic',
     description:
       'Ekdant Dental Clinic in Jhusi offers root canals, implants, braces, and family dental care in Prayagraj. Call now to book your appointment.',
     path: '/',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'ItemList',
+          '@id': `${siteUrl}/#treatment-topics`,
+          name: 'Top Dental Treatments in Jhusi Prayagraj',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Root Canal Treatment', url: `${siteUrl}/services` },
+            { '@type': 'ListItem', position: 2, name: 'Dental Implants', url: `${siteUrl}/services` },
+            { '@type': 'ListItem', position: 3, name: 'Orthodontic Braces', url: `${siteUrl}/services` },
+            { '@type': 'ListItem', position: 4, name: 'Teeth Whitening', url: `${siteUrl}/services` },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${siteUrl}/#faq`,
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'What dental treatments are available at Ekdant Dental Clinic?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'We provide scaling, fillings, root canal treatment, crowns, braces, implants, dentures, and preventive family dental care.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Do you provide root canal treatment in Jhusi Prayagraj?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes, we provide diagnosis-led root canal treatment with modern protocols focused on pain relief and long-term tooth preservation.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'How can I book an appointment?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'You can book via our contact page or call +91 94152 52552 for consultation and appointment scheduling.',
+              },
+            },
+          ],
+        },
+      ],
+    },
   },
   '/about': {
+    label: 'About Us',
     title: 'About Ekdant Dental Clinic | Expert Dentist in Jhusi Prayagraj',
     description:
       'Learn about Ekdant Dental Clinic, our dental team, modern technology, and our patient-first approach to quality oral healthcare.',
@@ -66,6 +114,7 @@ const routeSeo = {
     },
   },
   '/services': {
+    label: 'Services',
     title: 'Dental Services in Jhusi Prayagraj | Ekdant Dental Clinic',
     description:
       'Explore complete dental services including cleaning, fillings, root canal, crowns, braces, and smile care at Ekdant Dental Clinic.',
@@ -104,6 +153,7 @@ const routeSeo = {
     },
   },
   '/contact': {
+    label: 'Contact Us',
     title: 'Contact Ekdant Dental Clinic | Book Dental Appointment',
     description:
       'Contact Ekdant Dental Clinic in Andawa, Jhusi, Prayagraj. Call, email, or book an appointment for trusted dental treatment.',
@@ -138,18 +188,21 @@ const routeSeo = {
     },
   },
   '/gallery': {
+    label: 'Gallery',
     title: 'Dental Treatments Gallery | Ekdant Dental Clinic Prayagraj',
     description:
       'View dental treatment highlights, services, and outcomes at Ekdant Dental Clinic in Jhusi, Prayagraj.',
     path: '/gallery',
   },
   '/privacy-policy': {
+    label: 'Privacy Policy',
     title: 'Privacy Policy | Ekdant Dental Clinic',
     description:
       'Read the privacy policy for Ekdant Dental Clinic website, including data collection, contact forms, and user privacy protection.',
     path: '/privacy-policy',
   },
   '/terms': {
+    label: 'Terms and Conditions',
     title: 'Terms and Conditions | Ekdant Dental Clinic',
     description:
       'Read the website terms and conditions for Ekdant Dental Clinic, including usage terms, liabilities, and user responsibilities.',
@@ -160,6 +213,11 @@ const routeSeo = {
 function updateMeta(selector, attribute, value) {
   const tag = document.querySelector(selector)
   if (tag) tag.setAttribute(attribute, value)
+}
+
+function updateLinkHref(selector, href) {
+  const link = document.querySelector(selector)
+  if (link) link.setAttribute('href', href)
 }
 
 function updateRouteJsonLd(data) {
@@ -178,6 +236,53 @@ function updateRouteJsonLd(data) {
 
   if (!existing) {
     document.head.appendChild(script)
+  }
+}
+
+function buildRouteJsonLd(pathname, data, canonicalUrl) {
+  const baseNodes = [
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: data.title,
+      description: data.description,
+      inLanguage: 'en-IN',
+      isPartOf: {
+        '@id': `${siteUrl}/#website`,
+      },
+      about: {
+        '@id': `${siteUrl}/#organization`,
+      },
+    },
+  ]
+
+  if (pathname !== '/') {
+    baseNodes.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: `${siteUrl}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: data.label,
+          item: canonicalUrl,
+        },
+      ],
+    })
+  }
+
+  const extraNodes = data.jsonLd?.['@graph'] || []
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [...baseNodes, ...extraNodes],
   }
 }
 
@@ -205,7 +310,11 @@ function RouteSeo() {
     const canonical = document.querySelector('link[rel="canonical"]')
     if (canonical) canonical.setAttribute('href', canonicalUrl)
 
-    updateRouteJsonLd(data.jsonLd)
+    updateLinkHref('link[rel="alternate"][hreflang="en-IN"]', canonicalUrl)
+    updateLinkHref('link[rel="alternate"][hreflang="en"]', canonicalUrl)
+    updateLinkHref('link[rel="alternate"][hreflang="x-default"]', canonicalUrl)
+
+    updateRouteJsonLd(buildRouteJsonLd(pathname, data, canonicalUrl))
   }, [pathname])
 
   return null

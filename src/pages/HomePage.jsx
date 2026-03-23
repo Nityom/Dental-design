@@ -5,6 +5,7 @@ import Services from '../components/Services';
 import Process from '../components/Process';
 import Team from '../components/Team';
 import Testimonials from '../components/Testimonials';
+import TopicalSeo from '../components/TopicalSeo';
 import Footer from '../components/Footer';
 
 const HomePage = () => {
@@ -15,6 +16,7 @@ const HomePage = () => {
       <Services />
       <Process />
       <Team />
+      <TopicalSeo />
       <Testimonials />
       <Footer />
     </>
