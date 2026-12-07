@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Host: ekdantdentalclinics.com
 
 Sitemap: https://ekdantdentalclinics.com/sitemap.xml

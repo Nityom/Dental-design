@@ -148,6 +148,7 @@ export default function Footer() {
       <div className="px-5 sm:px-8 md:px-10 py-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-white/50 text-xs sm:text-sm">© 2026 Ekdant Dental Clinic. All rights reserved.</p>
         <div className="flex gap-4">
+          <Link to="/sitemap" className="text-white/60 text-xs hover:text-white transition-colors">Sitemap</Link>
           <Link to="/privacy-policy" className="text-white/60 text-xs hover:text-white transition-colors">Privacy Policy</Link>
           <Link to="/terms" className="text-white/60 text-xs hover:text-white transition-colors">Terms & Conditions</Link>
         </div>

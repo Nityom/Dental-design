@@ -11,6 +11,7 @@ const ContactUsPage = lazy(() => import('./pages/ContactUsPage'))
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'))
 const TermsPage = lazy(() => import('./pages/TermsPage'))
 const TreatmentsPage = lazy(() => import('./pages/TreatmentsPage'))
+const SitemapPage = lazy(() => import('./pages/SitemapPage'))
 
 const siteUrl = 'https://ekdantdentalclinics.com'
 
@@ -208,6 +209,13 @@ const routeSeo = {
       'Read the website terms and conditions for Ekdant Dental Clinic, including usage terms, liabilities, and user responsibilities.',
     path: '/terms',
   },
+  '/sitemap': {
+    label: 'Sitemap',
+    title: 'Website Sitemap | Ekdant Dental Clinic',
+    description:
+      'Browse all pages and services on Ekdant Dental Clinic in Jhusi, Prayagraj, including home, about, services, gallery, and contact pages.',
+    path: '/sitemap',
+  },
 }
 
 function updateMeta(selector, attribute, value) {
@@ -394,6 +402,7 @@ function App() {
             <Route path="/gallery" element={<TreatmentsPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/terms" element={<TermsPage />} />
+            <Route path="/sitemap" element={<SitemapPage />} />
           </Routes>
         </Suspense>
       </main>
