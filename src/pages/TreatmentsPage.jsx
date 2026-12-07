@@ -83,11 +83,11 @@ const TreatmentsPage = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { src: '/camp/camp-1.png', caption: 'Dentist consulting school children during the dental camp' },
-              { src: '/camp/camp-2.png', caption: 'Students lined up for oral health screening at school camp' },
-              { src: '/camp/camp-3.png', caption: 'Distributing dental hygiene kits to students — IDA Prayagraj' },
-              { src: '/camp/camp-4.png', caption: 'Dental examination and awareness session for school children' },
-              { src: '/camp/camp-5.png', caption: 'IDA Prayagraj team conducting Continuing Dental Health Programme 2022–23' },
+              { src: '/camp/camp-1.webp', caption: 'Dentist consulting school children during the dental camp' },
+              { src: '/camp/camp-2.webp', caption: 'Students lined up for oral health screening at school camp' },
+              { src: '/camp/camp-3.webp', caption: 'Distributing dental hygiene kits to students — IDA Prayagraj' },
+              { src: '/camp/camp-4.webp', caption: 'Dental examination and awareness session for school children' },
+              { src: '/camp/camp-5.webp', caption: 'IDA Prayagraj team conducting Continuing Dental Health Programme 2022–23' },
             ].map((camp, idx) => (
               <div
                 key={idx}

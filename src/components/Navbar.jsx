@@ -21,7 +21,7 @@ const Navbar = () => {
 
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5">
-          <img src="/ekdant_logo-white.png" alt="Ekdant Dental Clinic Logo" className="w-14 h-14 shrink-0 object-contain" />
+          <img src="/ekdant_logo-white.webp" alt="Ekdant Dental Clinic Logo" className="w-14 h-14 shrink-0 object-contain" />
           <div className="flex flex-col">
             <span className="text-white font-bold text-lg sm:text-xl leading-tight">Ekdant Dental Clinic</span>
           </div>

@@ -57,7 +57,7 @@ const AboutUsPage = () => {
             {/* Doctor Image */}
             <div className="rounded-3xl overflow-hidden max-h-125">
               <img
-                src="/doctor.png"
+                src="/doctor.webp"
                 alt="Dr. Lalit Narayan Singh"
                 className="w-full h-full object-cover object-top"
               />
@@ -124,7 +124,7 @@ const AboutUsPage = () => {
             {/* Doctor Image */}
             <div className="rounded-3xl overflow-hidden max-h-125">
               <img
-                src="/doctor-2.png"
+                src="/doctor-2.webp"
                 alt="Dr. B. K. Rai"
                 className="w-full h-full object-cover object-top"
               />
@@ -220,7 +220,7 @@ const AboutUsPage = () => {
             </div>
             <div className="rounded-2xl overflow-hidden md:h-[890px] sm:h-[480px] shadow-sm">
               <img
-                src="/clinic_outdoor.png"
+                src="/clinic_outdoor.webp"
                 alt="Ekdant Dental Clinic – Outdoor View"
                 className="w-full h-full object-cover object-center"
               />

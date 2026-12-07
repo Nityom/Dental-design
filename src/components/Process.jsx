@@ -12,19 +12,19 @@ const steps = [
   {
     title: 'Advanced Technology',
     description: 'State-of-the-art equipment for accurate and safe treatments.',
-    img: '/mach.png',
+    img: '/mach.webp',
     imgPosition: 'object-top',
   },
   {
     title: 'Patient Comfort First',
     description: 'A relaxing, hygienic, and welcoming environment for stress-free visits.',
-    img: '/patients/patient-3.png',
+    img: '/patients/patient-3.webp',
     imgPosition: 'object-left',
   },
   {
     title: 'Flexible Scheduling',
     description: 'Easy online booking and convenient appointment options.',
-    img: '/patients/cal.png',
+    img: '/patients/cal.webp',
     imgPosition: 'object-right',
   },
 ];

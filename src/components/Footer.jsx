@@ -43,19 +43,22 @@ export default function Footer() {
           <div className="flex flex-col sm:items-end gap-5">
             {/* Socials */}
             <div className="flex gap-2">
-              {socialLinks.map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors"
-                  aria-label={label}
-                  title={label}
-                >
-                  <Icon size={14} className="text-white" />
-                </a>
-              ))}
+              {socialLinks.map((item) => {
+                const SocialIcon = item.Icon;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors"
+                    aria-label={item.label}
+                    title={item.label}
+                  >
+                    <SocialIcon size={14} className="text-white" />
+                  </a>
+                );
+              })}
               <a
                 href="tel:+919415252552"
                 className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors"

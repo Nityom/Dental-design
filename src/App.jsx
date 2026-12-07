@@ -12,6 +12,7 @@ const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'))
 const TermsPage = lazy(() => import('./pages/TermsPage'))
 const TreatmentsPage = lazy(() => import('./pages/TreatmentsPage'))
 const SitemapPage = lazy(() => import('./pages/SitemapPage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
 const siteUrl = 'https://ekdantdentalclinics.com'
 
@@ -298,21 +299,43 @@ function RouteSeo() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    const fallback = routeSeo['/']
-    const data = routeSeo[pathname] || fallback
-    const canonicalUrl = `${siteUrl}${data.path}`
+    const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '')
+    const matched = routeSeo[normalizedPath]
 
-    document.title = data.title
+    if (!matched) {
+      const notFoundTitle = 'Page Not Found | Ekdant Dental Clinic'
+      const notFoundDescription = 'The requested page could not be found on Ekdant Dental Clinic.'
+      const currentUrl = `${siteUrl}${pathname}`
 
-    updateMeta('meta[name="description"]', 'content', data.description)
-    updateMeta('meta[name="title"]', 'content', data.title)
+      document.title = notFoundTitle
+      updateMeta('meta[name="robots"]', 'content', 'noindex, nofollow')
+      updateMeta('meta[name="description"]', 'content', notFoundDescription)
+      updateMeta('meta[name="title"]', 'content', notFoundTitle)
+      updateMeta('meta[property="og:title"]', 'content', notFoundTitle)
+      updateMeta('meta[property="og:description"]', 'content', notFoundDescription)
+      updateMeta('meta[property="og:url"]', 'content', currentUrl)
+      updateMeta('meta[property="twitter:title"]', 'content', notFoundTitle)
+      updateMeta('meta[property="twitter:description"]', 'content', notFoundDescription)
+      updateMeta('meta[property="twitter:url"]', 'content', currentUrl)
+      updateLinkHref('link[rel="canonical"]', currentUrl)
+      updateRouteJsonLd(null)
+      return
+    }
 
-    updateMeta('meta[property="og:title"]', 'content', data.title)
-    updateMeta('meta[property="og:description"]', 'content', data.description)
+    const canonicalUrl = `${siteUrl}${matched.path}`
+
+    document.title = matched.title
+
+    updateMeta('meta[name="robots"]', 'content', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')
+    updateMeta('meta[name="description"]', 'content', matched.description)
+    updateMeta('meta[name="title"]', 'content', matched.title)
+
+    updateMeta('meta[property="og:title"]', 'content', matched.title)
+    updateMeta('meta[property="og:description"]', 'content', matched.description)
     updateMeta('meta[property="og:url"]', 'content', canonicalUrl)
 
-    updateMeta('meta[property="twitter:title"]', 'content', data.title)
-    updateMeta('meta[property="twitter:description"]', 'content', data.description)
+    updateMeta('meta[property="twitter:title"]', 'content', matched.title)
+    updateMeta('meta[property="twitter:description"]', 'content', matched.description)
     updateMeta('meta[property="twitter:url"]', 'content', canonicalUrl)
 
     const canonical = document.querySelector('link[rel="canonical"]')
@@ -322,7 +345,7 @@ function RouteSeo() {
     updateLinkHref('link[rel="alternate"][hreflang="en"]', canonicalUrl)
     updateLinkHref('link[rel="alternate"][hreflang="x-default"]', canonicalUrl)
 
-    updateRouteJsonLd(buildRouteJsonLd(pathname, data, canonicalUrl))
+    updateRouteJsonLd(buildRouteJsonLd(normalizedPath, matched, canonicalUrl))
   }, [pathname])
 
   return null
@@ -333,7 +356,7 @@ function Spinner() {
     <div className="fixed inset-0 z-9999 flex flex-col items-center justify-center bg-white">
       {/* Tooth logo */}
       <div className="mb-6 animate-bounce bg-[#1BBDC4] p-4 rounded-full flex items-center justify-center w-32 h-32">
-        <img src="/ekdant_logo-white.png" alt="Loading Logo" className="w-24 h-24 object-contain" />
+        <img src="/ekdant_logo-white.webp" alt="Loading Logo" className="w-24 h-24 object-contain" />
       </div>
       {/* Spinner ring */}
       <div className="w-10 h-10 rounded-full border-4 border-[#C8EDF0] border-t-[#1BBDC4] animate-spin mb-5" />
@@ -403,6 +426,7 @@ function App() {
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/terms" element={<TermsPage />} />
             <Route path="/sitemap" element={<SitemapPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </main>

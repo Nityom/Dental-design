@@ -83,7 +83,7 @@ const Hero = () => {
 
             {/* Card 2 - Dr. Adelia */}
             <div className="relative rounded-3xl overflow-hidden min-h-40 sm:min-h-56">
-              <ImgSkeleton src="/patients/patient-2.png" alt="Dr. Lalit Singh" className="absolute inset-0 w-full h-full object-cover object-center" />
+              <ImgSkeleton src="/patients/patient-2.webp" alt="Dr. Lalit Singh" className="absolute inset-0 w-full h-full object-cover object-center" />
               <div className="absolute inset-0 bg-neon-dark/30"></div>
               <div className="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full p-2">
                 <ArrowRight className="w-4 h-4 text-white" />

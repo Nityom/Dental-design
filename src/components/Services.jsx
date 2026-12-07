@@ -22,7 +22,7 @@ const services = [
     number: '03',
     title: 'Dental Implants',
     description: 'Restore missing teeth with durable, natural looking.',
-    img: '/implant.png',
+    img: '/implant.webp',
     imgPosition: 'object-left',
   },
 ];

@@ -6,7 +6,7 @@ const doctor = {
   qualification: 'BDS, MDS',
   role: 'Oral Physician & Radiologist',
   experience: '9+ Years of Experience',
-  img: '/doctor.png',
+  img: '/doctor.webp',
   imgPosition: 'object-center object-top',
   memberships: [
     'Life Member — Indian Academy of Oral Medicine and Radiology',
@@ -24,7 +24,7 @@ const doctor2 = {
   name: 'Dr. B. K. Rai',
   qualification: 'BDS',
   role: 'Dental Surgeon',
-  img: '/doctor-2.png',
+  img: '/doctor-2.webp',
   imgPosition: 'object-center object-top',
 };
 
